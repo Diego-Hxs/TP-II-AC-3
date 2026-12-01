@@ -52,7 +52,7 @@ def main():
             rows.append({"trace": t, "program": prog, "suite": "server", "url": ""})
 
     with open(a.out, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["trace", "program", "suite", "url"])
+        w = csv.DictWriter(f, fieldnames=["trace", "program", "suite", "url"], lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
     print(f"{len(rows)} traços -> {a.out}")

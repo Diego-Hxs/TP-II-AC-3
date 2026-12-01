@@ -97,7 +97,7 @@ def main():
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "profiles.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["program", "suite", "profile", "F", "H", "M_ref", "static_branches"])
+        w = csv.DictWriter(f, fieldnames=["program", "suite", "profile", "F", "H", "M_ref", "static_branches"], lineterminator="\n")
         w.writeheader()
         for p in progs:
             w.writerow({**p, "profile": labels[p["program"]], "H": round(p["H"], 4), "M_ref": round(p["M_ref"], 3)})

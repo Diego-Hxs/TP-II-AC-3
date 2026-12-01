@@ -70,7 +70,7 @@ def main():
 
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     with open(a.out, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(uniq[0].keys()))
+        w = csv.DictWriter(f, fieldnames=list(uniq[0].keys()), lineterminator="\n")
         w.writeheader()
         w.writerows(uniq)
     from collections import Counter

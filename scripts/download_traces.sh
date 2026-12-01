@@ -9,6 +9,7 @@ cd "$(dirname "$0")/.."
 mkdir -p traces/files
 falhas=0
 while IFS=, read -r trace program suite url; do
+  url=${url%$'\r'}
   [ -z "$url" ] && continue
   dest="traces/files/$trace"
   if [ -s "$dest" ]; then
