@@ -1,0 +1,190 @@
+\documentclass[12pt]{article}
+\usepackage{sbc-template}
+\usepackage[utf8]{inputenc}
+\usepackage[pt-BR]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{microtype}
+
+\title{Análise do Custo-Benefício de Preditores de Desvios GShare e TAGE sob Diferentes Orçamentos de Hardware e Perfis de Aplicação}
+
+\author{Diego Henrique Xavier dos Santos, Filipe Nery Rabelo,\\ Marcos Vinícius Nunes Reis, Rafael Georgetti Grossi, Vitor Daniel Silva Melo}
+
+\address{Instituto de Ciências Exatas e Informática -- Pontifícia Universidade Católica de Minas Gerais (PUC-MG)\\
+  Belo Horizonte -- MG -- Brasil \\
+  \email{\{dhxsantos, filipe.nery, marcos.reis.1537860, rafael.georgetti, vdsmelo\}
+  @sga.pucminas.br}
+}
+
+\begin{document} 
+
+\maketitle
+
+
+\begin{abstract}
+Branch prediction is an important mechanism in modern processors, as it reduces pipeline stalls caused by control-flow instructions. However, more sophisticated predictors may require larger hardware structures to achieve higher prediction accuracy. This research proposes an experimental comparison between GShare and TAGE branch predictors, investigating their performance under different hardware budgets and application profiles. The study aims to evaluate the relationship between hardware resource allocation and prediction performance, identifying the conditions under which the additional complexity of TAGE provides significant advantages over GShare.
+\end{abstract}
+
+\begin{resumo}
+A predição de desvios é um mecanismo importante em processadores modernos, pois reduz as interrupções no pipeline causadas por instruções de desvio. Entretanto, preditores mais sofisticados podem exigir estruturas de hardware maiores para alcançar maior precisão nas previsões. Este trabalho propõe uma comparação experimental entre os mecanismos de predição GShare e TAGE, investigando seus desempenhos sob diferentes orçamentos de hardware e perfis de aplicação. O estudo busca avaliar a relação entre a alocação de recursos de hardware e o desempenho da predição, identificando em quais condições a complexidade adicional do TAGE proporciona vantagens significativas em relação ao GShare.
+\end{resumo}
+
+\section{Introdução}
+
+A evolução dos processadores modernos está diretamente relacionada à busca por maior desempenho e eficiência na execução de instruções. Entre os mecanismos utilizados para alcançar esse objetivo, destaca-se a predição de desvios (\textit{Branch Prediction}), responsável por antecipar o resultado de instruções condicionais e permitir a continuidade do processamento sem a necessidade de aguardar a resolução de cada desvio. Esse mecanismo é especialmente importante em arquiteturas que utilizam \textit{pipeline}, nas quais erros de previsão podem provocar o descarte de instruções executadas especulativamente, resultando em perda de ciclos de processamento.
+
+Diferentes mecanismos de predição foram desenvolvidos para melhorar a precisão dessas antecipações. Entre eles, o GShare utiliza o histórico global de desvios combinado ao endereço da instrução para realizar previsões, enquanto o TAGE utiliza múltiplas tabelas associadas a históricos de diferentes comprimentos, permitindo identificar padrões de comportamento mais complexos. Embora mecanismos mais sofisticados possam alcançar maior precisão, sua implementação pode exigir maior quantidade de recursos de hardware, tornando relevante investigar se os ganhos obtidos justificam essa complexidade adicional.
+
+\subsection{Motivação e Delimitação do Problema}
+
+A escolha de um mecanismo de predição de desvios envolve um equilíbrio entre desempenho e custo de implementação. Preditores mais simples, como o GShare, podem apresentar resultados competitivos com estruturas de menor complexidade, enquanto mecanismos mais avançados, como o TAGE, podem aproveitar históricos mais extensos para melhorar a precisão das previsões. Entretanto, o desempenho desses mecanismos pode variar conforme as características das aplicações executadas e a quantidade de recursos disponíveis.
+
+Nesse contexto, torna-se relevante investigar como diferentes orçamentos de hardware influenciam a relação entre os dois mecanismos, considerando também que aplicações distintas podem apresentar padrões de desvio diferentes. O estudo será delimitado à comparação experimental entre GShare e TAGE, considerando diferentes configurações de recursos destinados às estruturas de predição e diferentes perfis de aplicação.
+
+\subsection{Pergunta de Pesquisa, Hipótese e Objetivos}
+
+A pesquisa busca responder à seguinte pergunta: como o orçamento de hardware destinado aos mecanismos de predição influencia o desempenho relativo do GShare e do TAGE em diferentes perfis de aplicação?
+
+A hipótese estabelecida é que o orçamento de hardware a partir do qual o TAGE apresenta vantagens de desempenho que justificam sua maior complexidade em relação ao GShare varia conforme o perfil da aplicação.
+
+O objetivo geral é avaliar experimentalmente o custo-benefício dos mecanismos GShare e TAGE, considerando diferentes orçamentos de hardware e perfis de aplicação.
+
+Como objetivos específicos, pretende-se:
+\begin{itemize}
+    \item Compreender o funcionamento e as características dos mecanismos GShare e TAGE;
+    \item Avaliar o comportamento dos preditores sob diferentes configurações de orçamento de hardware;
+    \item Comparar a precisão das previsões e o impacto dos mecanismos no desempenho do processador;
+    \item Investigar a influência dos diferentes perfis de aplicação nos resultados obtidos;
+    \item Identificar as condições em que a maior complexidade do TAGE proporciona ganhos relevantes em relação ao GShare.
+\end{itemize}
+
+\subsection{Contribuição Esperada}
+
+Espera-se que este trabalho contribua com uma análise experimental da relação entre a complexidade dos mecanismos de predição de desvios, os recursos de hardware disponíveis e as características das aplicações executadas. A partir dos resultados, pretende-se identificar em quais cenários o TAGE apresenta vantagens relevantes em relação ao GShare e em quais situações um mecanismo mais simples pode oferecer uma relação mais favorável entre custo e desempenho.
+
+Dessa forma, a pesquisa busca fornecer evidências que auxiliem na compreensão dos critérios envolvidos na escolha de mecanismos de predição de desvios, considerando que o preditor de maior complexidade nem sempre representa a alternativa mais vantajosa para todos os cenários.
+
+
+\section{Trabalhos Correlatos}
+\begingroup\emergencystretch=3em
+
+O preditor GShare foi proposto em \cite{mcfarling:93}. Nesse esquema, uma tabela de contadores saturados de 2 bits é indexada pelo resultado da operação XOR entre o histórico global de desvios e o endereço da instrução. A avaliação foi conduzida com dez programas do conjunto SPEC89, com tabelas de 32 bytes a 64 KB. Os resultados indicam que o GShare supera esquemas mais simples somente a partir de 256 bytes, uma vez que, em tabelas menores, o uso do histórico global intensifica a interferência entre desvios que compartilham contadores. A acurácia também varia de forma expressiva entre os programas para um mesmo tamanho de tabela. O estudo mede apenas a acurácia, com cargas de trabalho de 1989, e é anterior ao TAGE.
+ 
+O preditor TAGE foi introduzido em \cite{seznec:06}. Sua estrutura combina um preditor base sem \textit{tags} com um conjunto de tabelas com \textit{tags} parciais, indexadas por históricos globais cujos comprimentos formam uma série geométrica. A predição é fornecida pela tabela associada ao histórico mais longo em que ocorre coincidência de \textit{tag}. A avaliação empregou os 20 traços da primeira edição do \textit{Championship Branch Prediction}, distribuídos em quatro classes de carga de trabalho, com orçamentos de armazenamento entre 32 kbits e 1 Mbit. Para orçamentos equivalentes, o TAGE apresentou taxas de erro inferiores às dos preditores O-GEHL e PPM-like. A comparação limita-se aos preditores de maior acurácia disponíveis à época e não inclui o GShare. Os autores discutem também custos não refletidos na contagem de bits, como os comparadores de \textit{tag} e o maior tempo de resposta.
+ 
+A comparação mais próxima da proposta deste trabalho encontra-se em \cite{michaud:18}. Embora o objetivo principal do artigo seja propor uma variação do TAGE, sua revisão histórica avalia diversos preditores, entre eles o GShare e o TAGE-SC-L, sobre os traços do \textit{Championship Branch Prediction} de 2016 e com orçamentos de 8 KB, 32 KB e 64 KB. Com 64 KB, o TAGE-SC-L obteve número médio de erros de predição por mil instruções (MPKI) 43\% inferior ao de um GShare de mesmo tamanho. Os valores reportados são médias sobre o conjunto completo de traços, sem distinção por tipo de aplicação. Além disso, três orçamentos são insuficientes para identificar o ponto a partir do qual a vantagem do TAGE se manifesta.
+ 
+O custo associado à latência de predição é analisado em \cite{jimenez:00}. Por meio do simulador SimpleScalar e de dez programas do SPECint 2000, os autores demonstram que o número de instruções por ciclo (IPC) obtido com o GShare aumenta com o tamanho da tabela apenas enquanto o acesso é concluído em um único ciclo. Quando tabelas maiores passam a demandar dois ou três ciclos de acesso, o IPC diminui, ainda que a acurácia seja superior. Os autores concluem que o aumento do atraso do preditor em favor da acurácia não se mostrou vantajoso nos cenários avaliados. Esse resultado aponta uma limitação a ser considerada no presente estudo: o orçamento em bits tende a subestimar o custo efetivo de preditores de maior porte.
+ 
+Em \cite{lin:19}, os erros de predição remanescentes no TAGE-SC-L são caracterizados com os programas do SPECint 2017 e o simulador ChampSim. A ampliação do armazenamento de 8 KB para 64 KB resultou em ganho de apenas 2,7\% de IPC. A diferença entre os programas foi acentuada: a acurácia foi de 0,921 no \textit{mcf} e de 0,997 no \textit{xalancbmk}, e, em média, dez desvios estáticos responderam por mais da metade dos erros em cada trecho analisado. Os resultados sugerem que o retorno obtido com o aumento do orçamento depende da aplicação. O estudo considera exclusivamente o TAGE-SC-L, sem um preditor de menor complexidade como referência.
+ 
+Nenhum dos trabalhos analisados compara diretamente o GShare e o TAGE em múltiplos orçamentos de hardware com resultados discriminados por perfil de aplicação. A análise por tamanho de tabela em \cite{mcfarling:93} é anterior ao TAGE, os estudos em \cite{seznec:06} e \cite{lin:19} não avaliam o GShare, e a comparação apresentada em \cite{michaud:18} considera apenas a média sobre todos os traços. O presente trabalho realiza essa comparação e investiga, para cada perfil de aplicação, o orçamento a partir do qual o TAGE passa a apresentar vantagem sobre o GShare que justifique sua maior complexidade.
+ 
+\par\endgroup
+
+\section{Metodologia e procedimento experimental}
+
+O estudo adota uma abordagem experimental baseada em simulação. Avaliam-se os preditores GShare e TAGE sob as mesmas condições de execução. Variam-se o orçamento de armazenamento destinado a cada preditor e o perfil das aplicações simuladas.
+
+\subsection{Arquiteturas simuladas}
+
+O estudo avalia dois preditores de desvios condicionais. O GShare segue a descrição de \cite{mcfarling:93}: uma única tabela de contadores saturados de 2 bits, indexada pelo resultado da operação XOR entre o endereço da instrução e o registrador de histórico global. O comprimento do registrador de histórico é igual ao número de bits do índice. Para uma tabela com $2^n$ entradas, o orçamento é de $2^{n+1}$ bits.
+
+O TAGE segue a estrutura de \cite{seznec:06}. Ele tem um preditor base sem \textit{tags}, composto por contadores de 2 bits indexados pelo endereço da instrução. Tem também $N$ tabelas com \textit{tags} parciais, indexadas por históricos globais cujos comprimentos formam uma série geométrica, $L(i) = \lfloor \alpha^{\,i-1} L(1) + 0{,}5 \rfloor$. Cada entrada armazena um contador de predição de 3 bits, uma \textit{tag} e um bit de utilidade. A predição vem da tabela de maior histórico em que há coincidência de \textit{tag}. A alocação de novas entradas após erros de predição segue a política original do preditor. Implementa-se o TAGE puro, sem o corretor estatístico e o preditor de laços do TAGE-SC-L. Por isso, os valores de \cite{michaud:18} e \cite{lin:19}, obtidos com o TAGE-SC-L, não se comparam diretamente aos deste estudo, e essa ressalva é mantida na discussão dos resultados.
+
+O número de tabelas, o comprimento mínimo e máximo de histórico e a largura das \textit{tags} ficam fixos entre os orçamentos. O tamanho de cada tabela é uma potência de dois. Para cada orçamento nominal $B$, a forma de referência é a configuração-base do TAGE escalada por um fator $2^k$, com $k$ inteiro, possivelmente negativo, escolhido como o maior valor que mantém o tamanho total menor ou igual a $B$. O preditor base também é escalado por esse fator. O expoente de cada tabela pode então variar em $\pm 1$ em relação à referência, e a configuração adotada é a de maior tamanho total que não excede $B$ nesse espaço. Empates são resolvidos pela menor soma dos módulos das diferenças de expoente em relação à referência e, persistindo o empate, pela ordem lexicográfica dos expoentes, regra fixada antes dos experimentos. Restringir a variação à vizinhança da referência evita formas degeneradas, como uma tabela muito pequena ao lado de uma muito grande, que penalizariam o TAGE de modo arbitrário. A escala conjunta da referência deixaria uma defasagem entre o tamanho efetivo e o nominal de até 50\%, e o ajuste por tabela a reduz. Em nenhum caso o TAGE tem mais bits que o GShare no mesmo orçamento nominal. Registra-se a razão entre o tamanho efetivo e o nominal de cada configuração, que aparece junto aos resultados. Para que a regra de escala não distorça as conclusões, as curvas de ganho aparecem em função do orçamento nominal e também do tamanho efetivo.
+
+Como o número de tabelas é fixo, nos menores orçamentos (1 KB e 2 KB) cada tabela do TAGE tem poucas entradas, e o resultado nessa faixa reflete essa configuração fixa tanto quanto o algoritmo. Por isso, espera-se que o caso ``$\leq$ 1~KB'' (definido na Seção~\ref{sec:metricas}) não ocorra para o TAGE, e sua ocorrência indicaria uma vantagem robusta do TAGE. Essa limitação é discutida junto aos resultados desses orçamentos, e a conclusão sobre o orçamento de equilíbrio considera que o TAGE pode estar em desvantagem artificial nessa faixa.
+
+Para uma comparação justa, contabiliza-se o orçamento de cada configuração em bits de armazenamento, incluindo contadores, \textit{tags} e bits de utilidade. O registrador de histórico global é desconsiderado nos dois preditores. Essa exclusão favorece o TAGE, que usa históricos mais longos, e é levada em conta na interpretação dos resultados. Os orçamentos avaliados são 1 KB, 2 KB, 4 KB, 8 KB, 16 KB, 32 KB, 64 KB e 128 KB. Essa faixa inclui os valores usados em \cite{michaud:18} e em \cite{lin:19}, com maior granularidade, para localizar o orçamento em que o TAGE passa a ter vantagem. Apenas a comparação com o GShare de orçamento duas ou quatro vezes maior (Seção~\ref{sec:metricas}) estende a faixa do GShare até 512 KB.
+
+\subsection{Seleção dos \textit{workloads}}
+
+O estudo usa traços de execução de programas do SPEC CPU2017 (inteiros e ponto flutuante), no formato aceito pelo ChampSim. Esses traços são os distribuídos para o DPC-3, fornecidos por D.~A.~Jim\'enez. O conjunto público contém 95 traços de 20 programas, sem filtro por MPKI da LLC, o que inclui programas não limitados por memória, como o \textit{exchange2} e o \textit{leela}. Isso é adequado ao estudo, cujo objeto é o comportamento dos desvios, e não a hierarquia de memória. Por limitação de tempo de simulação, usa-se um traço por programa, sorteado entre os traços do programa com semente fixa (2026). O sorteio, em vez da escolha do primeiro trecho, evita favorecer trechos de inicialização, como o \textit{fotonik3d\_s-1B}. A lista de traços sorteados é registrada antes dos experimentos.
+
+O SPEC CPU2017 não inclui aplicações de servidor. Por isso, traços de servidor da Qualcomm, do CVP-1 e do IPC-1, em formato ChampSim, complementam esse conjunto e ajudam a compor todos os perfis com o número mínimo de programas. Esses traços foram gerados com a metodologia de conversão aprimorada de \cite{feliu:23}, necessária porque a conversão original distorcia, por exemplo, o tratamento das instruções de retorno, o que elevava artificialmente os erros de predição. Usam-se apenas traços que contêm o fluxo completo de instruções, pois o cálculo do IPC exige dependências de registradores e endereços de memória. Traços que registram somente os desvios, como os do \textit{Championship Branch Prediction}, permitem medir o MPKI, mas não o IPC, e por isso ficam fora do conjunto. Cada traço de servidor é tratado como um programa. Entre os que atendem ao comprimento mínimo definido no protocolo, sorteiam-se até 15 com a mesma semente. A escolha de programas com características distintas se justifica porque \cite{lin:19} indica que o retorno do aumento de orçamento varia muito entre aplicações.
+
+A origem dos traços é uma ameaça à validade. Traços de servidor tendem a ter grande quantidade de desvios estáticos e a ocupar quase por inteiro o perfil de grande \textit{footprint}. Além disso, os traços de servidor vêm de uma arquitetura diferente (AArch64, convertidos para o formato x86 do ChampSim) e têm comprimento e protocolo de simulação possivelmente diferentes dos traços do SPEC CPU2017. Nesse caso, diferenças nesse perfil podem refletir a origem dos traços (arquitetura, compilador, comprimento, aquecimento) e não o comportamento dos desvios. Por isso, registra-se a origem de cada programa na tabela de programas e repete-se a análise de cada perfil apenas com os programas do SPEC CPU2017, para verificar se o resultado se mantém.
+
+A unidade de análise é o programa. Como cada programa é representado por um único traço, não há agregação entre trechos, e traços do mesmo programa nunca são tratados como amostras independentes. Em contrapartida, um único trecho pode não representar o comportamento do programa inteiro, o que é registrado como limitação.
+
+Agrupam-se os programas em perfis de aplicação pelo comportamento de seus desvios, e não pelo domínio da aplicação. Para que o agrupamento não dependa dos preditores avaliados, medem-se as características sobre a fase de medição de cada traço, com um preditor de referência bimodal de 8~KB, distinto do GShare e do TAGE. As características são:
+(i)~o MPKI do preditor de referência, $M_{ref}$;
+(ii)~o \textit{branch footprint} $F$, definido como o número de desvios condicionais estáticos que, juntos, respondem por 90\% dos desvios dinâmicos executados; e
+(iii)~a fração $H$ de desvios dinâmicos pertencentes a desvios estáticos de baixa polarização, isto é, com taxa de desvios tomados entre 10\% e 90\%.
+A fração $H$ aproxima a dependência de dados. Ela é medida diretamente no traço, mas também inclui desvios correlacionados ao histórico. Esse limite é considerado na interpretação dos resultados.
+
+Atribui-se cada programa a um único perfil pela regra a seguir, aplicada nesta ordem:
+\begin{enumerate}
+    \item \textbf{grande \textit{footprint}}. $F \geq F_{min}$;
+    \item \textbf{dependente de dados}. Caso contrário, $H \geq H_{min}$ e $M_{ref} \geq M_{min}$;
+    \item \textbf{regular}. Nos demais casos.
+\end{enumerate}
+Os limiares são percentis das distribuições das características sobre o conjunto completo de programas. Os valores de referência são o percentil 67 para $F_{min}$ e a mediana para $H_{min}$ e $M_{min}$. Como limiares fixos por percentil impõem os tamanhos dos perfis independentemente dos dados, e o perfil dependente de dados tende a ser o menor, permite-se ajustar os percentis dentro de uma grade definida antes dos experimentos, com passo de 5 pontos percentuais: de 50 a 75 para $F_{min}$ e de 40 a 60 para $H_{min}$ e $M_{min}$. Escolhe-se a combinação da grade que maximiza o tamanho do menor perfil e, em caso de empate, a mais próxima dos valores de referência. Esse ajuste usa apenas características medidas com o preditor de referência. Portanto, fixam-se os limiares antes da execução do GShare e do TAGE, e a classificação não depende de seus resultados. Os valores finais aparecem junto à tabela de programas. Como verificação de sanidade, compara-se a classificação resultante com casos conhecidos, como o \textit{mcf}, de erros de predição elevados, e o \textit{xalancbmk}, de grande quantidade de desvios estáticos, quando presentes no conjunto, sem que esses casos determinem a regra. Cada perfil deve conter ao menos quatro programas. Perfis que não atingem esse mínimo ficam fora da análise de equilíbrio e são apenas descritos.
+
+\subsection{Métricas e estratégia de análise}
+\label{sec:metricas}
+
+Mede-se a precisão das previsões pelo número de erros de predição por mil instruções (MPKI), métrica usada em \cite{michaud:18}. Mede-se o impacto no desempenho do processador pelo número de instruções por ciclo (IPC). Para cada perfil de aplicação, agregam-se os resultados pela média aritmética do MPKI e pela média geométrica do IPC. Mantêm-se os resultados individuais de cada programa para mostrar a dispersão dentro do perfil.
+
+Avalia-se o custo-benefício de três formas. Primeiro, calcula-se o ganho relativo do TAGE sobre o GShare de mesmo orçamento, tanto em MPKI quanto em IPC, em função do orçamento. As curvas completas de ganho de cada perfil são apresentadas.
+
+Segundo, define-se o orçamento de equilíbrio. Seja $\mathcal{P}$ um perfil, $B$ um orçamento nominal e $G_{\mathcal{P}}(B)$ o ganho de IPC do TAGE sobre o GShare de mesmo orçamento. Esse ganho é a média geométrica, sobre os programas de $\mathcal{P}$, da razão $\mathrm{IPC}_{TAGE}/\mathrm{IPC}_{GShare}$, menos 1. O \textbf{orçamento de equilíbrio} $B^{*}_{\mathcal{P}}$ é o menor orçamento, entre os oito avaliados, a partir do qual o ganho se mantém igual ou superior a um limiar $\tau$ em todos os orçamentos maiores:
+\begin{equation}
+  B^{*}_{\mathcal{P}} = \min \{\, B \;:\; G_{\mathcal{P}}(B') \geq \tau
+  \;\; \forall B' \geq B \,\}.
+\end{equation}
+Essa definição corresponde ao orçamento ``a partir do qual'' o TAGE tem vantagem, conforme a hipótese da pesquisa, e evita que um ganho transitório, causado pela discretização dos tamanhos de tabela, defina o equilíbrio. Como a exigência de persistência pode ocultar uma vantagem presente em orçamentos intermediários que se dissipa nos maiores, quando ambos os preditores saturam, reportam-se também, como medidas secundárias, o primeiro orçamento em que o limiar é atingido,
+\begin{equation}
+  B^{*,\mathrm{prim}}_{\mathcal{P}} = \min \{\, B \;:\; G_{\mathcal{P}}(B) \geq \tau \,\},
+\end{equation}
+e o conjunto $\{B : G_{\mathcal{P}}(B) \geq \tau\}$. Relatam-se dois casos: ``$\leq$ 1~KB'', quando o critério já vale no menor orçamento, e ``$>$ 128~KB'', quando o limiar não é atingido na faixa avaliada. Trata-se $\tau$ como parâmetro, com análise para $\tau \in \{1\%, 2\%, 5\%\}$, e não se atribui justificativa teórica a nenhum desses valores. Define-se também o orçamento de equilíbrio em MPKI, com o critério de redução relativa de MPKI do TAGE igual ou superior a $\tau_{M} \in \{5\%, 10\%, 20\%\}$, para que o resultado não dependa do núcleo simulado. Reporta-se o orçamento de equilíbrio de cada programa, calculado da mesma forma, junto ao do perfil, para mostrar a dispersão interna. Não se aplica reamostragem estatística, pois o número de programas por perfil é pequeno.
+
+Avalia-se a hipótese da pesquisa pela ordenação dos perfis segundo $B^{*}_{\mathcal{P}}$ em IPC, e não por uma diferença numérica, pois os casos ``$\leq$ 1~KB'' e ``$>$ 128~KB'' são censurados. Para comparar perfis, adota-se a convenção conservadora de tratar ``$\leq$ 1~KB'' como 1~KB e ``$>$ 128~KB'' como 256~KB, valores que subestimam a distância real entre os perfis. Mede-se a distância entre dois perfis em degraus de orçamento, isto é, em diferenças de $\log_2 B$. Dois perfis diferem de forma relevante se distam ao menos dois degraus, o que equivale a um fator de quatro no orçamento. Adota-se essa margem como meta de projeto, escolhida para exceder a defasagem típica causada pela discretização dos tamanhos de tabela. Esse pressuposto é verificado com as razões entre tamanho efetivo e nominal medidas, e, se a defasagem observada exceder a margem, isso é reportado como limitação da conclusão. Considera-se a hipótese sustentada se, para todo $\tau$ da faixa analisada, houver ao menos dois perfis que diferem de forma relevante, com a mesma ordenação entre esses perfis em todos os valores de $\tau$, e se essa conclusão se mantiver ao se excluir, um por vez, cada programa da análise. Nessa verificação, o mínimo de quatro programas por perfil não se aplica. Rejeita-se a hipótese se, para todo $\tau$, todos os perfis distarem no máximo um degrau uns dos outros. Reportam-se os demais resultados como inconclusivos, desfecho aceito como possível. Realizam-se como verificações de robustez, sem alterar o veredito, a repetição da análise com $B^{*,\mathrm{prim}}_{\mathcal{P}}$, com o critério em MPKI, apenas com programas do SPEC CPU2017 e com as demais combinações de percentis da grade de classificação que mantêm todos os perfis com ao menos quatro programas. Eventuais divergências são discutidas. Define-se o critério antes da execução dos experimentos.
+
+Terceiro, compara-se o TAGE de um dado orçamento com o GShare de orçamento duas ou quatro vezes maior, para verificar se a complexidade adicional é preferível a ampliar o preditor mais simples. Para os orçamentos de TAGE de 64 KB e 128 KB, essa comparação exige GShare de até 512 KB, e essas configurações são executadas apenas para esse fim.
+
+Por fim, \cite{jimenez:00} mostra que o orçamento em bits tende a subestimar o custo de preditores maiores, pois tabelas maiores podem exigir mais de um ciclo de acesso. O ChampSim trata o preditor como de ciclo único, e este estudo mantém essa simplificação. Um cenário com latência dependente do tamanho da estrutura fica como trabalho futuro (Seção~\ref{sec:futuros}), e as conclusões sobre o orçamento de equilíbrio valem, portanto, para preditores de ciclo único.
+
+\subsection{Plano de execução}
+
+A execução segue a ordem abaixo, e cada etapa só começa após a anterior.
+\begin{enumerate}
+    \item \textbf{Congelamento dos critérios}. O texto desta metodologia, incluindo os critérios de classificação e de veredito da hipótese, é registrado em um \textit{commit} datado antes de qualquer execução de avaliação.
+    \item \textbf{Validação das implementações}. Compara-se cada preditor implementado com código de referência publicamente disponível, sobre um mesmo fluxo de desvios, e aceita-se a implementação se a diferença relativa de MPKI for inferior a 5\%. Diferenças maiores são investigadas e corrigidas antes de prosseguir.
+    \item \textbf{Execuções-piloto}. Usam-se traços fora do conjunto de avaliação, apenas para depuração e para verificar o desempenho do simulador. Nenhum resultado dessas execuções entra na análise.
+    \item \textbf{Classificação}. Medem-se as características com o preditor de referência, fixam-se os limiares e atribuem-se os perfis, sem executar o GShare e o TAGE.
+    \item \textbf{Avaliação}. Executam-se o GShare e o TAGE em todos os orçamentos e programas.
+    \item \textbf{Análise}. Aplicam-se os critérios congelados na primeira etapa, reportam-se as verificações de robustez e discutem-se as divergências.
+\end{enumerate}
+
+\section{Ambiente Experimental}
+\label{sec:ambiente}
+
+Executam-se as simulações no ChampSim, também usado em \cite{lin:19}, com uma única configuração de núcleo fixa para todos os experimentos: mesma largura de \textit{pipeline}, mesma hierarquia de memória e mesma penalidade por erro de predição. Usa-se a versão 2026-04 do ChampSim (\textit{commit} \texttt{8e5f6c1}), com a configuração de núcleo de exemplo distribuída com o simulador, alterada apenas no preditor de desvios. Confirma-se que os dois conjuntos de traços são lidos corretamente por esse mesmo \textit{commit}. Assim, a única variável de configuração entre as execuções é o preditor de desvios e seu orçamento. Implementam-se ambos os preditores sobre a mesma interface do simulador, que encaminha a eles apenas os desvios condicionais e conta os erros de direção somente na fase de medição. O código-fonte, as versões usadas e os parâmetros de cada configuração ficam disponíveis para reprodução.
+
+Todos os traços usam 50 milhões de instruções de aquecimento, seguidas de 100 milhões de instruções de medição. A medição é menor que os 250 milhões da avaliação do DPC-3, por limitação de tempo de simulação, e essa redução é registrada como limitação. Como o ChampSim reinicia o traço quando ele termina, traços com menos de 150 milhões de instruções são excluídos. Os números de instruções de cada fase são fixos e iguais para todas as configurações de um mesmo traço. Como o TAGE de 128~KB tem mais estado a treinar que o de 1~KB, verifica-se, em um subconjunto de programas, se dobrar o aquecimento altera o MPKI do TAGE de 128~KB em mais de 1\%. Se alterar, o aquecimento é dobrado para todos os traços. Executa-se cada combinação de preditor, orçamento e programa uma vez, pois a simulação é determinística para um mesmo traço. Assim, não há variabilidade entre repetições, e avalia-se a dispersão entre programas de um mesmo perfil.
+
+\section{Resultados}
+\label{sec:resultados}
+% TODO pessoa 5: curvas de ganho por perfil (nominal e efetivo), B* por perfil e por programa,
+% comparação com GShare 2x/4x, veredito. Pessoa 1: tabela de programas e perfis.
+% Pessoa 2: tabela de configurações do TAGE (razão efetivo/nominal).
+
+\section{Discussão}
+\label{sec:discussao}
+% TODO pessoa 5. Limitações: pessoa 2.
+
+\section{Conclusões}
+\label{sec:conclusoes}
+% TODO pessoa 5.
+
+\section{Trabalhos Futuros}
+\label{sec:futuros}
+% TODO pessoa 4. Incluir: cenário de latência (CACTI, bolhas de busca, overriding),
+% TAGE-SC-L, mais traços por programa e medição de 250M instruções.
+
+\bibliographystyle{sbc}
+\bibliography{sbc-template}
+
+\end{document}

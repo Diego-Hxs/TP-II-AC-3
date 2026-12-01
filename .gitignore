@@ -1,0 +1,20 @@
+# traços (grandes demais para o git)
+traces/files/
+*.champsimtrace.xz
+*.champsimtrace.gz
+
+# saídas que podem ser regeneradas
+results/raw/*/log.txt
+
+# LaTeX
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+__pycache__/
+.vscode/
