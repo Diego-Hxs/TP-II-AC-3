@@ -58,12 +58,17 @@ Implemente `tp::DirPredictor` (veja `predictor.h`) e a fábrica `make_gshare` / 
 bash scripts/download_traces.sh       # SPEC17 -> traces/files/ (retomável)
 ```
 
-Servidor (Feliu et al., 2023): baixe o arquivo de https://doi.org/10.5281/zenodo.10199624, extraia em
-`traces/files/` e rode:
+Servidor (Feliu et al., 2023): baixe `Improved_converted_traces.tar` de https://doi.org/10.5281/zenodo.10199624
+(MD5 `a3f78ca6cb66887b3d640d21fa760808`) e extraia em `traces/server_raw/` (fica fora do git).
+Usam-se só os `server_*` do IPC-1 (~100M instruções; os `srv_*` do CVP-1 têm ~30M e ficam de fora).
+Protocolo dos servidores: 20M de aquecimento + 80M de medição.
 
 ```bash
-python3 scripts/trace_length.py traces/files/<traços de servidor> --ok-list traces/server_ok.txt
+ls traces/server_raw/IPC1/server_*.xz | xargs -P 6 -n 1 python3 scripts/trace_length.py --min 100000000 \
+  | grep -v '^trace,' | sort > traces/server_lengths.csv
+awk -F, '$3==1 {n=split($1,p,"/"); print p[n]}' traces/server_lengths.csv > traces/server_ok.txt
 python3 scripts/select_traces.py --server-list traces/server_ok.txt   # sorteia até 15
+cp $(tail -n +2 traces/selected.csv | awk -F, '$3=="server"{print "traces/server_raw/IPC1/"$1}') traces/files/
 python3 scripts/make_jobs.py
 ```
 

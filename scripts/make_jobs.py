@@ -7,6 +7,11 @@ Ordem de prioridade (o run_jobs.py executa nesta ordem):
   1  main       GShare e TAGE em 1..128 KB (análise principal)
   2  extra      GShare 256 e 512 KB (comparação com GShare 2x/4x maior)
 
+Protocolo por origem do traço:
+  SPEC CPU2017  --warmup / --sim                (padrão 50M + 100M)
+  servidor      --server-warmup / --server-sim  (padrão 20M + 80M; os traços
+                do IPC-1 têm ~100M instruções e o ChampSim reinicia o traço no fim)
+
 Se o teste de aquecimento mostrar diferença > 1% no MPKI, gere de novo com
 --warmup 100000000; os job_ids mudam e nada antigo é reaproveitado por engano.
 """
@@ -41,24 +46,31 @@ def main():
     ap.add_argument("--out", default=ROOT / "jobs/jobs.csv")
     ap.add_argument("--warmup", type=int, default=50_000_000)
     ap.add_argument("--sim", type=int, default=100_000_000)
+    ap.add_argument("--server-warmup", type=int, default=20_000_000)
+    ap.add_argument("--server-sim", type=int, default=80_000_000)
     a = ap.parse_args()
 
     rows = list(csv.DictReader(open(a.selected)))
-    W, S = a.warmup, a.sim
+    def proto(r):
+        if r["suite"] == "server":
+            return a.server_warmup, a.server_sim
+        return a.warmup, a.sim
+
     jobs = []
     for r in rows:
-        jobs.append(job(0, "classify", r, "bimodal", 8, W, S))
+        jobs.append(job(0, "classify", r, "bimodal", 8, *proto(r)))
     spec = [r for r in rows if r["suite"] == "spec17"]
     for r in random.Random(SEED).sample(spec, min(WARMCHECK_N, len(spec))):
+        W, S = proto(r)
         jobs.append(job(0, "warmcheck", r, "tage", 128, W, S))
         jobs.append(job(0, "warmcheck", r, "tage", 128, 2 * W, S))
     for r in rows:
         for b in BUDGETS:
             for p in ("gshare", "tage"):
-                jobs.append(job(1, "main", r, p, b, W, S))
+                jobs.append(job(1, "main", r, p, b, *proto(r)))
     for r in rows:
         for b in EXTRA_GSHARE:
-            jobs.append(job(2, "extra", r, "gshare", b, W, S))
+            jobs.append(job(2, "extra", r, "gshare", b, *proto(r)))
 
     # remove duplicatas (o TAGE 128 KB do warmcheck também é um job "main")
     seen, uniq = set(), []

@@ -18,3 +18,4 @@ results/raw/*/log.txt
 
 __pycache__/
 .vscode/
+traces/server_raw/
