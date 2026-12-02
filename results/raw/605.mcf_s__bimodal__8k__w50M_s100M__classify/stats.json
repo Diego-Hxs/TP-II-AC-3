@@ -1,0 +1,9 @@
+{
+  "predictor": "bimodal",
+  "budget_kb": 8,
+  "storage_bits": 65536,
+  "config": "bimodal n=15",
+  "warmup_cond_branches": 8186306,
+  "cond_branches": 16248584,
+  "cond_mispredicts": 1605746
+}

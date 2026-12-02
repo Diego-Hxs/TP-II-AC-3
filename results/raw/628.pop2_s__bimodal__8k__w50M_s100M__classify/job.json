@@ -1,0 +1,12 @@
+{
+  "priority": "0",
+  "job_id": "628.pop2_s__bimodal__8k__w50M_s100M__classify",
+  "kind": "classify",
+  "trace": "628.pop2_s-17B.champsimtrace.xz",
+  "program": "628.pop2_s",
+  "suite": "spec17",
+  "predictor": "bimodal",
+  "budget_kb": "8",
+  "warmup": "50000000",
+  "sim": "100000000"
+}
