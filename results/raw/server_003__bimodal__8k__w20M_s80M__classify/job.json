@@ -1,0 +1,12 @@
+{
+  "priority": "0",
+  "job_id": "server_003__bimodal__8k__w20M_s80M__classify",
+  "kind": "classify",
+  "trace": "server_003.champsimtrace.xz",
+  "program": "server_003",
+  "suite": "server",
+  "predictor": "bimodal",
+  "budget_kb": "8",
+  "warmup": "20000000",
+  "sim": "80000000"
+}
