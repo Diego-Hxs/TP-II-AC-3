@@ -1,0 +1,12 @@
+{
+  "priority": "1",
+  "job_id": "607.cactuBSSN_s__tage__32k__w50M_s100M",
+  "kind": "main",
+  "trace": "607.cactuBSSN_s-2421B.champsimtrace.xz",
+  "program": "607.cactuBSSN_s",
+  "suite": "spec17",
+  "predictor": "tage",
+  "budget_kb": "32",
+  "warmup": "50000000",
+  "sim": "100000000"
+}

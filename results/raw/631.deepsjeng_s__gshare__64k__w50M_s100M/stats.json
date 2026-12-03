@@ -1,0 +1,9 @@
+{
+  "predictor": "gshare",
+  "budget_kb": 64,
+  "storage_bits": 524288,
+  "config": "gshare n=18 hist=18",
+  "warmup_cond_branches": 5005831,
+  "cond_branches": 9690765,
+  "cond_mispredicts": 558286
+}

@@ -1,0 +1,12 @@
+{
+  "priority": "1",
+  "job_id": "631.deepsjeng_s__gshare__1k__w50M_s100M",
+  "kind": "main",
+  "trace": "631.deepsjeng_s-928B.champsimtrace.xz",
+  "program": "631.deepsjeng_s",
+  "suite": "spec17",
+  "predictor": "gshare",
+  "budget_kb": "1",
+  "warmup": "50000000",
+  "sim": "100000000"
+}

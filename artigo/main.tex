@@ -153,12 +153,36 @@ A execução segue a ordem abaixo, e cada etapa só começa após a anterior.
 
 Executam-se as simulações no ChampSim, também usado em \cite{lin:19}, com uma única configuração de núcleo fixa para todos os experimentos: mesma largura de \textit{pipeline}, mesma hierarquia de memória e mesma penalidade por erro de predição. Usa-se a versão 2026-04 do ChampSim (\textit{commit} \texttt{8e5f6c1}), com a configuração de núcleo de exemplo distribuída com o simulador, alterada apenas no preditor de desvios. Confirma-se que os dois conjuntos de traços são lidos corretamente por esse mesmo \textit{commit}. Assim, a única variável de configuração entre as execuções é o preditor de desvios e seu orçamento. Implementam-se ambos os preditores sobre a mesma interface do simulador, que encaminha a eles apenas os desvios condicionais e conta os erros de direção somente na fase de medição. O código-fonte, as versões usadas e os parâmetros de cada configuração ficam disponíveis para reprodução.
 
-Os traços do SPEC CPU2017 usam 50 milhões de instruções de aquecimento, seguidas de 100 milhões de instruções de medição. A medição é menor que os 250 milhões da avaliação do DPC-3, por limitação de tempo de simulação, e essa redução é registrada como limitação. Os traços de servidor têm cerca de 100 milhões de instruções no total e usam 20 milhões de instruções de aquecimento, seguidas de 80 milhões de medição. Como o ChampSim reinicia o traço quando ele termina, todo traço usado tem ao menos a soma das duas fases. Os números de instruções de cada fase são fixos e iguais para todas as configurações de um mesmo traço. Como o TAGE de 128~KB tem mais estado a treinar que o de 1~KB, verifica-se, em um subconjunto de programas, se dobrar o aquecimento altera o MPKI do TAGE de 128~KB em mais de 1\%. Se alterar, o aquecimento é dobrado para todos os traços. Executa-se cada combinação de preditor, orçamento e programa uma vez, pois a simulação é determinística para um mesmo traço. Assim, não há variabilidade entre repetições, e avalia-se a dispersão entre programas de um mesmo perfil.
+Os traços do SPEC CPU2017 usam 50 milhões de instruções de aquecimento, seguidas de 100 milhões de instruções de medição. A medição é menor que os 250 milhões da avaliação do DPC-3, por limitação de tempo de simulação, e essa redução é registrada como limitação. Os traços de servidor têm cerca de 100 milhões de instruções no total e usam 20 milhões de instruções de aquecimento, seguidas de 80 milhões de medição. Como o ChampSim reinicia o traço quando ele termina, todo traço usado tem ao menos a soma das duas fases. Os números de instruções de cada fase são fixos e iguais para todas as configurações de um mesmo traço. Como o TAGE de 128~KB tem mais estado a treinar que o de 1~KB, verifica-se, em um subconjunto de programas, se dobrar o aquecimento altera o MPKI do TAGE de 128~KB em mais de 1\%. Se essa diferença superasse 1\%, o protocolo previa dobrar o aquecimento para todos os traços. A Seção~\ref{sec:warmup-results} registra o resultado do teste e a decisão adotada antes da entrega. Executa-se cada combinação de preditor, orçamento e programa uma vez, pois a simulação é determinística para um mesmo traço. Assim, não há variabilidade entre repetições, e avalia-se a dispersão entre programas de um mesmo perfil.
 
 \section{Resultados}
 \label{sec:resultados}
 % TODO pessoa 5: curvas de ganho por perfil (nominal e efetivo), B* por perfil e por programa,
 % comparação com GShare 2x/4x, veredito. Pessoa 1: tabela de programas e perfis.
+
+\subsection{Verificação do aquecimento}
+\label{sec:warmup-results}
+
+A Tabela~\ref{tab:warmup} compara o MPKI do TAGE de 128~KB com 50 e 100 milhões de instruções de aquecimento. Dois dos quatro programas apresentaram variação absoluta superior ao limiar de 1\% definido no protocolo: 12,91\% no \textit{cam4} e 1,07\% no \textit{exchange2}. A maior diferença no \textit{cam4} indica que o estado do TAGE ainda mudava após 50 milhões de instruções de aquecimento.
+
+O protocolo previa uma nova bateria com o aquecimento dobrado nesse caso. Por restrição de tempo antes da entrega, essa bateria não foi executada. Mantiveram-se todos os resultados com 50 milhões de aquecimento para os dois preditores, sem misturar protocolos no CSV final. Essa decisão preserva a comparação pareada entre GShare e TAGE, mas não permite afirmar que os resultados do TAGE de 128~KB atingiram um estado estável. A diferença é reportada como limitação, e os valores desse orçamento devem ser interpretados com cautela, principalmente no \textit{cam4}.
+
+\begin{table}[htb]
+\centering
+\caption{Sensibilidade do MPKI do TAGE de 128~KB ao aquecimento. As fases de medição têm 100 milhões de instruções.}
+\label{tab:warmup}
+\small
+\begin{tabular}{l r r r}
+\hline
+Programa & MPKI com 50M & MPKI com 100M & Variação \\
+\hline
+\textit{mcf} & 14,222870 & 14,333340 & +0,78\% \\
+\textit{cam4} & 4,404240 & 4,972930 & +12,91\% \\
+\textit{exchange2} & 1,675700 & 1,657740 & $-$1,07\% \\
+\textit{fotonik3d} & 0,000830 & 0,000830 & 0,00\% \\
+\hline
+\end{tabular}
+\end{table}
 
 \subsection{Configurações do TAGE por orçamento}
 
@@ -199,6 +223,8 @@ Os resultados e conclusões deste estudo devem ser interpretados à luz de limit
 \textbf{Exclusão dos registradores de histórico e uso do TAGE puro.} O registrador de histórico global (e, no caso do TAGE, o histórico de caminho de 16 bits e os registradores auxiliares de dobramento) não entra na contabilização do orçamento. Essa convenção favorece relativamente o TAGE, cujo histórico máximo atinge 130 bits, em comparação ao GShare, cujo histórico varia de 12 a 19 bits na faixa principal. Por outro lado, avalia-se o TAGE puro de \cite{seznec:06}, sem o corretor estatístico nem o preditor de laços presentes no TAGE-SC-L; portanto, a vantagem observada para o TAGE representa um limite conservador em relação a implementações industriais mais recentes e não é diretamente comparável aos valores absolutos reportados em \cite{michaud:18} e \cite{lin:19}.
 
 \textbf{Estrutura fixa do TAGE nos menores orçamentos.} A decisão metodológica de manter fixos o número de tabelas ($N = 7$), os comprimentos de histórico e as larguras de \textit{tag} em toda a faixa de 1~KB a 128~KB reduz o número de entradas por tabela nos menores orçamentos (32 entradas em $T_1$ e 64 em $T_2\text{--}T_7$ no orçamento de 1~KB). Nessa faixa, o desempenho do TAGE reflete também o particionamento fixo das tabelas, podendo colocá-lo em desvantagem artificial frente a configurações especificamente otimizadas para orçamentos muito reduzidos.
+
+\textbf{Sensibilidade ao aquecimento no TAGE de 128~KB.} A verificação com quatro programas mostrou variação de MPKI superior a 1\% no \textit{cam4} e no \textit{exchange2} ao dobrar o aquecimento de 50 para 100 milhões de instruções. A bateria adicional prevista para esse caso não foi executada antes da entrega. Todos os resultados mantêm 50 milhões de aquecimento, sem misturar protocolos, mas o TAGE de 128~KB pode estar subtreinado. Essa limitação afeta principalmente a interpretação dos valores absolutos de MPKI e IPC no maior orçamento; a aplicação do mesmo protocolo ao GShare e ao TAGE preserva a comparação pareada, mas não elimina a possível desvantagem do TAGE.
 
 \textbf{Representatividade dos traços e janela de medição.} Cada programa é representado por um único traço sorteado, o que pode não abranger todas as fases relevantes da execução completa da aplicação. Adicionalmente, por restrição de tempo de simulação, os programas do SPEC CPU2017 são medidos em 100 milhões de instruções após 50 milhões de aquecimento, janela inferior aos 250 milhões empregados na avaliação do DPC-3.
 

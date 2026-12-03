@@ -1,0 +1,12 @@
+{
+  "priority": "1",
+  "job_id": "657.xz_s__gshare__64k__w50M_s100M",
+  "kind": "main",
+  "trace": "657.xz_s-4994B.champsimtrace.xz",
+  "program": "657.xz_s",
+  "suite": "spec17",
+  "predictor": "gshare",
+  "budget_kb": "64",
+  "warmup": "50000000",
+  "sim": "100000000"
+}

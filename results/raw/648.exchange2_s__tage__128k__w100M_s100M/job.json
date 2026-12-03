@@ -1,0 +1,12 @@
+{
+  "priority": "0",
+  "job_id": "648.exchange2_s__tage__128k__w100M_s100M",
+  "kind": "warmcheck",
+  "trace": "648.exchange2_s-387B.champsimtrace.xz",
+  "program": "648.exchange2_s",
+  "suite": "spec17",
+  "predictor": "tage",
+  "budget_kb": "128",
+  "warmup": "100000000",
+  "sim": "100000000"
+}

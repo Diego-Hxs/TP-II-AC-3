@@ -1,0 +1,12 @@
+{
+  "priority": "2",
+  "job_id": "server_022__gshare__256k__w20M_s80M",
+  "kind": "extra",
+  "trace": "server_022.champsimtrace.xz",
+  "program": "server_022",
+  "suite": "server",
+  "predictor": "gshare",
+  "budget_kb": "256",
+  "warmup": "20000000",
+  "sim": "80000000"
+}

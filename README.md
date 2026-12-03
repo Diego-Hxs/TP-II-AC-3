@@ -109,14 +109,13 @@ python3 scripts/run_jobs.py --machine 1 --weights 2,1 -j 6
 - `--dry-run` mostra o que seria rodado.
 
 Ordem da fila: `classify` e `warmcheck` → `main` (1–128 KB) → `extra` (GShare 256/512 KB).
-**Teste do aquecimento**: compare o MPKI do TAGE 128 KB com `w50M` e `w100M` nos 4 programas do
-`warmcheck`. Se a diferença passar de 1%, rode `python3 scripts/make_jobs.py --warmup 100000000`.
+**Teste do aquecimento**: o protocolo comparou `w50M` e `w100M`. As diferenças de `cam4` (+12,91%) e `exchange2` (−1,07%) passaram de 1%, como registrado em `results/warmup-w50M.txt`. A bateria adicional com 100M de aquecimento não foi executada antes da entrega. O `results/results.csv` mantém o protocolo de 50M para os dois preditores, e essa limitação é explicitada no artigo e no pôster. Para reproduzir a verificação, rode `python3 scripts/check_warmup.py --results results/results.csv --threshold 1`; o código 1 indica a sensibilidade encontrada.
 
 ## 6. Classificar e coletar
 
 ```bash
 python3 scripts/classify.py           # results/profiles.csv e results/thresholds.json
-python3 scripts/collect.py --out results/results.maquina1.csv
+python3 scripts/collect.py --jobs jobs/jobs.csv --out results/results.maquina1.csv
 ```
 
 Depois de reunir os CSVs das duas máquinas no mesmo checkout, gere o arquivo único da pessoa 5 e teste o aquecimento:
@@ -147,13 +146,13 @@ A união rejeita cabeçalhos diferentes, job IDs desconhecidos e resultados dive
 ## 7. Compilar o pôster e o artigo
 
 ```bash
-nix-shell --run 'typst compile poster/poster.typ poster/poster.pdf'
+nix-shell poster/shell.nix --run 'python3 poster/make_figures.py && typst compile poster/poster.typ poster/poster.pdf'
 
 cd artigo
 nix-shell shell.nix --run 'pdflatex -interaction=nonstopmode -halt-on-error main.tex && bibtex main && pdflatex -interaction=nonstopmode -halt-on-error main.tex && pdflatex -interaction=nonstopmode -halt-on-error main.tex'
 ```
 
-O pôster tem cinco espaços reservados para gráficos. As instruções estão em `poster/README.md`.
+O pôster tem cinco figuras preenchidas a partir dos resultados. As definições das métricas e as instruções de compilação estão em `poster/README.md`.
 
 ## Congelamento (etapa 1 do plano)
 

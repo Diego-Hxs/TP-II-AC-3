@@ -1,0 +1,12 @@
+{
+  "priority": "1",
+  "job_id": "654.roms_s__tage__8k__w50M_s100M",
+  "kind": "main",
+  "trace": "654.roms_s-523B.champsimtrace.xz",
+  "program": "654.roms_s",
+  "suite": "spec17",
+  "predictor": "tage",
+  "budget_kb": "8",
+  "warmup": "50000000",
+  "sim": "100000000"
+}

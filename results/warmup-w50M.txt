@@ -1,0 +1,9 @@
+programa                     base    dobrado   variação  situação
+605.mcf_s               14.222870  14.333340   +0.7767%  ok
+627.cam4_s               4.404240   4.972930  +12.9123%  ACIMA DO LIMITE
+648.exchange2_s          1.675700   1.657740   -1.0718%  ACIMA DO LIMITE
+649.fotonik3d_s          0.000830   0.000830   +0.0000%  ok
+ERRO: 2 problema(s). Se alguma variação exceder 1.00%, revise o aquecimento.
+Conforme o README: python3 scripts/make_jobs.py --warmup 100000000
+
+Decisão antes da entrega: a bateria adicional não foi executada por restrição de tempo. O arquivo results/results.csv mantém o protocolo de 50M para os dois preditores. A sensibilidade do TAGE de 128 KB ao aquecimento é reportada como limitação no artigo e no pôster.

@@ -1,0 +1,12 @@
+{
+  "priority": "1",
+  "job_id": "641.leela_s__tage__16k__w50M_s100M",
+  "kind": "main",
+  "trace": "641.leela_s-149B.champsimtrace.xz",
+  "program": "641.leela_s",
+  "suite": "spec17",
+  "predictor": "tage",
+  "budget_kb": "16",
+  "warmup": "50000000",
+  "sim": "100000000"
+}

@@ -1,0 +1,12 @@
+{
+  "priority": "1",
+  "job_id": "602.gcc_s__tage__1k__w50M_s100M",
+  "kind": "main",
+  "trace": "602.gcc_s-2375B.champsimtrace.xz",
+  "program": "602.gcc_s",
+  "suite": "spec17",
+  "predictor": "tage",
+  "budget_kb": "1",
+  "warmup": "50000000",
+  "sim": "100000000"
+}

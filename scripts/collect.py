@@ -24,10 +24,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default=ROOT / "results/raw")
     ap.add_argument("--out", default=ROOT / "results/results.csv")
+    ap.add_argument("--jobs", type=Path, default=None,
+                    help="se informado, coleta apenas os job_ids deste CSV de jobs")
     a = ap.parse_args()
+
+    expected = None
+    if a.jobs:
+        expected = {j["job_id"] for j in csv.DictReader(a.jobs.open(newline=""))}
 
     rows = []
     for d in sorted(Path(a.raw).iterdir()):
+        if expected is not None and d.name not in expected:
+            continue
         if not (d / "DONE").exists():
             continue
         j = json.loads((d / "job.json").read_text())

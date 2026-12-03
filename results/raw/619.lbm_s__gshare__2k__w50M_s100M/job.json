@@ -1,0 +1,12 @@
+{
+  "priority": "1",
+  "job_id": "619.lbm_s__gshare__2k__w50M_s100M",
+  "kind": "main",
+  "trace": "619.lbm_s-2677B.champsimtrace.xz",
+  "program": "619.lbm_s",
+  "suite": "spec17",
+  "predictor": "gshare",
+  "budget_kb": "2",
+  "warmup": "50000000",
+  "sim": "100000000"
+}

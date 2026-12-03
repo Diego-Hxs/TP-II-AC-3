@@ -1,0 +1,12 @@
+{
+  "priority": "1",
+  "job_id": "644.nab_s__gshare__32k__w50M_s100M",
+  "kind": "main",
+  "trace": "644.nab_s-12459B.champsimtrace.xz",
+  "program": "644.nab_s",
+  "suite": "spec17",
+  "predictor": "gshare",
+  "budget_kb": "32",
+  "warmup": "50000000",
+  "sim": "100000000"
+}

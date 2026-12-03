@@ -1,0 +1,9 @@
+{
+  "predictor": "tage",
+  "budget_kb": 32,
+  "storage_bits": 257024,
+  "config": "tage N=7 L=5..130 exp=15,10,11,11,11,11,11,11",
+  "warmup_cond_branches": 2256971,
+  "cond_branches": 9036519,
+  "cond_mispredicts": 9209
+}

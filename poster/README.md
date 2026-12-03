@@ -1,19 +1,21 @@
 # Pôster
 
-`poster.typ` produz um pôster A0 vertical, em duas colunas, com cinco espaços reservados para gráficos. `poster.pdf` é a versão compilada. Nenhum resultado experimental foi inventado para preencher os espaços.
+`poster.typ` produz um pôster A0 vertical, em duas colunas, com cinco figuras preenchidas. `poster.pdf` é a versão compilada. As quatro figuras de desempenho vêm de `results/results.csv`; a quinta mostra os quatro pares de aquecimento.
 
-Para compilar no NixOS, execute na raiz do repositório:
+Para gerar as figuras e compilar no NixOS, execute na raiz do repositório:
 
 ```bash
-nix-shell --run 'typst compile poster/poster.typ poster/poster.pdf'
+nix-shell poster/shell.nix --run 'python3 poster/make_figures.py && typst compile poster/poster.typ poster/poster.pdf'
 ```
 
-Os espaços correspondem a:
+As figuras apresentam:
 
-1. MPKI por orçamento e perfil;
-2. ganho de IPC do TAGE sobre o GShare;
-3. orçamento de equilíbrio B* por perfil e limiar;
-4. TAGE contra GShare com duas ou quatro vezes mais bits;
-5. efeito do aquecimento no TAGE de 128 KB.
+1. MPKI médio aritmético por orçamento e perfil;
+2. ganho de IPC do TAGE sobre o GShare pela média geométrica das razões por programa;
+3. menor orçamento com ganho de IPC persistente, para limiares de 1%, 2% e 5%;
+4. ganho de IPC do TAGE de 64 e 128 KB contra o GShare com duas ou quatro vezes mais bits;
+5. MPKI do TAGE de 128 KB com 50M e 100M de aquecimento.
 
-Depois da análise, substitua os blocos `figure_slot` pelas figuras geradas a partir de `results/results.csv`. As contagens de perfis já vêm de `results/profiles.csv`.
+O script usa os resultados de 35 programas e verifica a presença das 630 execuções de avaliação necessárias. Na Figura 3, `>128` indica que o ganho não se manteve acima do limiar em todos os orçamentos maiores.
+
+A Figura 5 registra que `cam4` e `exchange2` ultrapassaram 1% de variação de MPKI. Por restrição de tempo, a bateria adicional não foi executada; o CSV final e todas as figuras mantêm 50M de aquecimento para os dois preditores.

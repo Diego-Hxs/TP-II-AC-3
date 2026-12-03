@@ -32,30 +32,32 @@
   ]
 ]
 
-#let figure_slot(number, title, xlabel, ylabel, expected, height: 140mm) = [
+#let result_figure(number, title, file, caption, height: 140mm) = [
   #block(width: 100%, below: 2mm)[
     #text(size: 26pt, weight: "bold", fill: blue)[Figura #number. #title]
   ]
-  #block(
-    width: 100%,
-    height: height,
-    fill: rgb("fbfcfd"),
-    stroke: (paint: lightgray, thickness: 1.2pt, dash: "dashed"),
-    inset: 4mm,
-  )[
-    #align(center + horizon)[
-      #text(size: 24pt, weight: "bold", fill: gray)[ESPAÇO RESERVADO] \
-      #text(size: 18pt, fill: gray)[O gráfico será inserido após a consolidação dos resultados.]
-    ]
-    #place(bottom + left, dx: 2mm, dy: -1mm)[
-      #text(size: 16pt, fill: gray)[Eixo horizontal: #xlabel]
-    ]
-    #place(top + left, dx: 2mm, dy: 1mm)[
-      #text(size: 16pt, fill: gray)[Eixo vertical: #ylabel]
-    ]
+  #block(width: 100%, height: height, fill: white, stroke: 0.8pt + lightgray, inset: 3mm)[
+    #image(file, width: 100%, height: 100%, fit: "contain")
   ]
   #block(width: 100%, below: 5mm)[
-    #small[#emph[Fonte prevista:] #expected]
+    #small[#caption]
+  ]
+]
+
+#let warmbar(label, v50, v100, t50, t100, change, alert) = [
+  #block(width: 100%, below: 2mm)[
+    #text(size: 18pt, weight: "bold")[#label]
+    #grid(
+      columns: (20mm, 1fr, 29mm),
+      gutter: 1mm,
+      [#text(size: 14pt)[50M]],
+      [#box(width: 180mm * (v50 / 15.0), height: 3mm, fill: blue)],
+      [#text(size: 14pt)[#t50]],
+      [#text(size: 14pt)[100M]],
+      [#box(width: 180mm * (v100 / 15.0), height: 3mm, fill: orange)],
+      [#text(size: 14pt)[#t100]],
+    )
+    #text(size: 14pt, fill: if alert { orange } else { gray })[#change]
   ]
 ]
 
@@ -150,16 +152,17 @@
         #bullet[Cada programa tem um traço. O recorte pode não representar todas as fases da aplicação.]
         #bullet[Os traços de servidor usam outro protocolo de simulação e vêm de AArch64. A análise será repetida apenas com SPEC CPU2017.]
         #bullet[As sete tabelas do TAGE ficam fixas. Nos menores orçamentos, essa escolha reduz muito o número de entradas.]
+        #bullet[O TAGE de 128 KB não atingiu estabilidade no aquecimento de 50M em dois dos quatro programas testados. Os resultados mantêm 50M nos dois preditores, sem misturar protocolos.]
       ]
 
       #section([Leitura dos resultados])[
-        Os cinco gráficos serão preenchidos depois que as execuções das duas máquinas forem reunidas e validadas.
+        Os cinco gráficos usam os resultados consolidados de 35 programas. As figuras de desempenho empregam apenas execuções com o mesmo aquecimento de 50M nos dois preditores.
 
         #bullet[As curvas de MPKI mostram se a vantagem do TAGE cresce, satura ou diminui com mais bits.]
         #bullet[O IPC mede se a redução de erros se converte em desempenho no núcleo simulado.]
         #bullet[$B^*$ informa o orçamento, sem escolher apenas o melhor ponto isolado da curva.]
         #bullet[A comparação com GShare ampliado testa se convém gastar os bits no preditor mais simples.]
-        #bullet[O teste de aquecimento verifica se o TAGE de 128 KB já atingiu um estado estável.]
+        #bullet[O teste de aquecimento revela sensibilidade do TAGE de 128 KB em dois dos quatro programas.]
       ]
 
       #section([Referências])[
@@ -199,40 +202,40 @@
         )
       ]
 
-      #figure_slot(
-        [1], [MPKI por orçamento e perfil],
-        [orçamento nominal, em KB, escala log₂],
-        [erros por mil instruções],
-        [médias por perfil calculadas a partir de results/results.csv.]
+      #result_figure(
+        [1], [MPKI por orçamento e perfil], "figures/fig1_mpki.png",
+        [#emph[Fonte:] results/results.csv. Média aritmética do MPKI por perfil, com escala log₂ no orçamento.]
       )
 
-      #figure_slot(
-        [2], [Ganho de IPC do TAGE sobre o GShare],
-        [orçamento nominal e tamanho efetivo],
-        [ganho relativo de IPC, em %],
-        [razões IPC_TAGE/IPC_GShare por programa, agregadas pela média geométrica.]
+      #result_figure(
+        [2], [Ganho de IPC do TAGE sobre o GShare], "figures/fig2_ganho_ipc.png",
+        [#emph[Fonte:] results/results.csv. Média geométrica de IPC_TAGE/IPC_GShare menos 1, por perfil.]
       )
 
-      #figure_slot(
-        [3], [Orçamento de equilíbrio $B^*$],
-        [perfil de aplicação e limiar de ganho],
-        [menor orçamento com ganho persistente, em KB],
-        [critérios de 1%, 2% e 5% para IPC, com a análise de sensibilidade por programa.]
+      #result_figure(
+        [3], [Orçamento de equilíbrio $B^*$], "figures/fig3_equilibrio.png",
+        [#emph[Fonte:] results/results.csv. Menor orçamento com ganho persistente de IPC. O valor >128 indica que o limiar não se manteve até o maior orçamento.]
       )
 
-      #figure_slot(
-        [4], [TAGE contra GShare com 2× e 4× mais bits],
-        [orçamento do TAGE, em KB],
-        [MPKI ou ganho relativo de IPC],
-        [execuções extras do GShare de 256 e 512 KB.]
+      #result_figure(
+        [4], [TAGE contra GShare com 2× e 4× mais bits], "figures/fig4_gshare_maior.png",
+        [#emph[Fonte:] results/results.csv. Ganho de IPC do TAGE de 64 e 128 KB contra o GShare de mesmo perfil com 2× e 4× mais armazenamento.]
       )
 
-      #figure_slot(
-        [5], [Efeito do aquecimento no TAGE de 128 KB],
-        [mcf, cam4, exchange2 e fotonik3d],
-        [MPKI com 50M e 100M de aquecimento],
-        [quatro pares do tipo warmcheck. Diferença acima de 1% exige revisão do protocolo.]
-      )
+      #block(width: 100%, below: 2mm)[
+        #text(size: 26pt, weight: "bold", fill: blue)[Figura 5. Efeito do aquecimento no TAGE de 128 KB]
+      ]
+      #block(width: 100%, height: 140mm, fill: white, stroke: 0.8pt + lightgray, inset: 4mm)[
+        #text(size: 17pt)[MPKI, escala de 0 a 15. Azul: 50M de aquecimento. Laranja: 100M.]
+        #v(3mm)
+        #warmbar([mcf], 14.222870, 14.333340, [14,222870], [14,333340], [+0,78%. Dentro do limite de 1%.], false)
+        #warmbar([cam4], 4.404240, 4.972930, [4,404240], [4,972930], [+12,91%. Acima do limite de 1%.], true)
+        #warmbar([exchange2], 1.675700, 1.657740, [1,675700], [1,657740], [−1,07%. Acima do limite de 1%.], true)
+        #warmbar([fotonik3d], 0.000830, 0.000830, [0,000830], [0,000830], [0,00%. Dentro do limite de 1%.], false)
+      ]
+      #block(width: 100%, below: 5mm)[
+        #small[#emph[Fonte:] results/results.csv, quatro pares warmcheck. A bateria com 100M para toda a avaliação não foi executada antes da entrega. O CSV final mantém 50M nos dois preditores.]
+      ]
 
     ],
   )
@@ -246,7 +249,7 @@
       align: (left, center, right),
       [#text(size: 16pt, fill: white)[Arquitetura de Computadores III, TP 2, 2026/2]],
       [#text(size: 16pt, fill: white)[Seminário Científico, PUC Minas]],
-      [#text(size: 14pt, fill: white)[Resultados pendentes de consolidação]],
+      [#text(size: 14pt, fill: white)[35 programas · 669 execuções · 5 figuras]],
     )
   ]
 ]
