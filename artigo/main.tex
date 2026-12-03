@@ -1,10 +1,12 @@
 \documentclass[12pt]{article}
 \usepackage{sbc-template}
 \usepackage[utf8]{inputenc}
-\usepackage[pt-BR]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{microtype}
+\setlength{\emergencystretch}{3em}
 
 \title{Análise do Custo-Benefício de Preditores de Desvios GShare e TAGE sob Diferentes Orçamentos de Hardware e Perfis de Aplicação}
 
@@ -31,55 +33,42 @@ A predição de desvios é um mecanismo importante em processadores modernos, po
 
 \section{Introdução}
 
-A evolução dos processadores modernos está diretamente relacionada à busca por maior desempenho e eficiência na execução de instruções. Entre os mecanismos utilizados para alcançar esse objetivo, destaca-se a predição de desvios (\textit{Branch Prediction}), responsável por antecipar o resultado de instruções condicionais e permitir a continuidade do processamento sem a necessidade de aguardar a resolução de cada desvio. Esse mecanismo é especialmente importante em arquiteturas que utilizam \textit{pipeline}, nas quais erros de previsão podem provocar o descarte de instruções executadas especulativamente, resultando em perda de ciclos de processamento.
+Processadores fora de ordem dependem da predição de desvios para manter o fluxo de instruções durante a execução especulativa. Quando a direção prevista está errada, o processador descarta instruções e retoma a execução pelo caminho correto. Esses erros reduzem o aproveitamento do \textit{pipeline}, e seu custo tende a crescer com a largura e a profundidade do núcleo \cite{lin:19}.
 
-Diferentes mecanismos de predição foram desenvolvidos para melhorar a precisão dessas antecipações. Entre eles, o GShare utiliza o histórico global de desvios combinado ao endereço da instrução para realizar previsões, enquanto o TAGE utiliza múltiplas tabelas associadas a históricos de diferentes comprimentos, permitindo identificar padrões de comportamento mais complexos. Embora mecanismos mais sofisticados possam alcançar maior precisão, sua implementação pode exigir maior quantidade de recursos de hardware, tornando relevante investigar se os ganhos obtidos justificam essa complexidade adicional.
+O GShare indexa uma tabela de contadores saturados pelo XOR entre o endereço do desvio e um registrador de histórico global \cite{mcfarling:93}. O TAGE combina um preditor base a tabelas com \textit{tags}, indexadas por históricos de comprimentos que formam uma série geométrica. A predição vem da tabela com o maior histórico cuja \textit{tag} coincide com a do desvio \cite{seznec:06}. Essa organização permite explorar correlações mais longas que as do GShare, mas parte do orçamento armazena \textit{tags} e informações de controle, em vez de contadores de predição.
 
-\subsection{Motivação e Delimitação do Problema}
+Ampliar o armazenamento reduz colisões e permite históricos maiores, mas não garante ganho proporcional de desempenho. A acurácia varia entre aplicações, e o retorno do aumento das tabelas pode saturar. Além disso, estruturas maiores podem ter acesso mais lento, com efeito negativo sobre o IPC \cite{jimenez:00}. Mesmo sem cobrar latência adicional, Lin e Tarsa observaram ganho de apenas 2,7\% de IPC ao ampliar o TAGE-SC-L de 8~KB para 64~KB no SPECint 2017 \cite{lin:19}. O custo-benefício de um preditor depende, portanto, do orçamento e da carga de trabalho, não apenas de sua taxa média de acertos.
 
-A escolha de um mecanismo de predição de desvios envolve um equilíbrio entre desempenho e custo de implementação. Preditores mais simples, como o GShare, podem apresentar resultados competitivos com estruturas de menor complexidade, enquanto mecanismos mais avançados, como o TAGE, podem aproveitar históricos mais extensos para melhorar a precisão das previsões. Entretanto, o desempenho desses mecanismos pode variar conforme as características das aplicações executadas e a quantidade de recursos disponíveis.
+Este trabalho investiga a seguinte pergunta: como o orçamento de hardware destinado ao armazenamento do preditor influencia o desempenho relativo do GShare e do TAGE em diferentes perfis de aplicação? A hipótese é que o orçamento a partir do qual o TAGE apresenta vantagem persistente sobre o GShare varia entre perfis de aplicação. O estudo compara os dois preditores sob um mesmo núcleo simulado e sob orçamentos nominais iguais, usando MPKI para medir os erros e IPC para medir o desempenho.
 
-Nesse contexto, torna-se relevante investigar como diferentes orçamentos de hardware influenciam a relação entre os dois mecanismos, considerando também que aplicações distintas podem apresentar padrões de desvio diferentes. O estudo será delimitado à comparação experimental entre GShare e TAGE, considerando diferentes configurações de recursos destinados às estruturas de predição e diferentes perfis de aplicação.
-
-\subsection{Pergunta de Pesquisa, Hipótese e Objetivos}
-
-A pesquisa busca responder à seguinte pergunta: como o orçamento de hardware destinado aos mecanismos de predição influencia o desempenho relativo do GShare e do TAGE em diferentes perfis de aplicação?
-
-A hipótese estabelecida é que o orçamento de hardware a partir do qual o TAGE apresenta vantagens de desempenho que justificam sua maior complexidade em relação ao GShare varia conforme o perfil da aplicação.
-
-O objetivo geral é avaliar experimentalmente o custo-benefício dos mecanismos GShare e TAGE, considerando diferentes orçamentos de hardware e perfis de aplicação.
-
-Como objetivos específicos, pretende-se:
+O objetivo geral é determinar o custo-benefício do GShare e do TAGE entre 1~KB e 128~KB, com execuções adicionais do GShare de 256~KB e 512~KB. Os objetivos específicos são:
 \begin{itemize}
-    \item Compreender o funcionamento e as características dos mecanismos GShare e TAGE;
-    \item Avaliar o comportamento dos preditores sob diferentes configurações de orçamento de hardware;
-    \item Comparar a precisão das previsões e o impacto dos mecanismos no desempenho do processador;
-    \item Investigar a influência dos diferentes perfis de aplicação nos resultados obtidos;
-    \item Identificar as condições em que a maior complexidade do TAGE proporciona ganhos relevantes em relação ao GShare.
+    \item medir MPKI e IPC por programa e agregar os resultados em perfis regulares, dependentes de dados e de grande \textit{footprint};
+    \item determinar o menor orçamento a partir do qual a vantagem do TAGE permanece nos orçamentos maiores;
+    \item verificar se a conclusão se mantém sob diferentes limiares de ganho, ao usar o tamanho efetivo das estruturas e ao excluir cada programa por vez;
+    \item comparar o TAGE com o GShare que recebe duas ou quatro vezes mais armazenamento e verificar se o aquecimento usado é suficiente para o TAGE de 128~KB.
 \end{itemize}
 
-\subsection{Contribuição Esperada}
-
-Espera-se que este trabalho contribua com uma análise experimental da relação entre a complexidade dos mecanismos de predição de desvios, os recursos de hardware disponíveis e as características das aplicações executadas. A partir dos resultados, pretende-se identificar em quais cenários o TAGE apresenta vantagens relevantes em relação ao GShare e em quais situações um mecanismo mais simples pode oferecer uma relação mais favorável entre custo e desempenho.
-
-Dessa forma, a pesquisa busca fornecer evidências que auxiliem na compreensão dos critérios envolvidos na escolha de mecanismos de predição de desvios, considerando que o preditor de maior complexidade nem sempre representa a alternativa mais vantajosa para todos os cenários.
+A avaliação reúne 20 programas do SPEC CPU2017 e 15 traços de servidor do IPC-1. Os perfis são definidos antes das execuções de avaliação, a partir de medidas obtidas com um preditor bimodal de referência. A comparação inclui o armazenamento efetivamente usado pelo TAGE, pois suas tabelas com \textit{tags} não ocupam o orçamento da mesma forma que a tabela única do GShare. Com esse procedimento, o trabalho mede a redução de erros e verifica em quais condições ela se converte em ganho de IPC e permanece favorável quando o orçamento aumenta.
 
 
 \section{Trabalhos Correlatos}
 \begingroup\emergencystretch=3em
 
-O preditor GShare foi proposto em \cite{mcfarling:93}. Nesse esquema, uma tabela de contadores saturados de 2 bits é indexada pelo resultado da operação XOR entre o histórico global de desvios e o endereço da instrução. A avaliação foi conduzida com dez programas do conjunto SPEC89, com tabelas de 32 bytes a 64 KB. Os resultados indicam que o GShare supera esquemas mais simples somente a partir de 256 bytes, uma vez que, em tabelas menores, o uso do histórico global intensifica a interferência entre desvios que compartilham contadores. A acurácia também varia de forma expressiva entre os programas para um mesmo tamanho de tabela. O estudo mede apenas a acurácia, com cargas de trabalho de 1989, e é anterior ao TAGE.
- 
-O preditor TAGE foi introduzido em \cite{seznec:06}. Sua estrutura combina um preditor base sem \textit{tags} com um conjunto de tabelas com \textit{tags} parciais, indexadas por históricos globais cujos comprimentos formam uma série geométrica. A predição é fornecida pela tabela associada ao histórico mais longo em que ocorre coincidência de \textit{tag}. A avaliação empregou os 20 traços da primeira edição do \textit{Championship Branch Prediction}, distribuídos em quatro classes de carga de trabalho, com orçamentos de armazenamento entre 32 kbits e 1 Mbit. Para orçamentos equivalentes, o TAGE apresentou taxas de erro inferiores às dos preditores O-GEHL e PPM-like. A comparação limita-se aos preditores de maior acurácia disponíveis à época e não inclui o GShare. Os autores discutem também custos não refletidos na contagem de bits, como os comparadores de \textit{tag} e o maior tempo de resposta.
- 
-A comparação mais próxima da proposta deste trabalho encontra-se em \cite{michaud:18}. Embora o objetivo principal do artigo seja propor uma variação do TAGE, sua revisão histórica avalia diversos preditores, entre eles o GShare e o TAGE-SC-L, sobre os traços do \textit{Championship Branch Prediction} de 2016 e com orçamentos de 8 KB, 32 KB e 64 KB. Com 64 KB, o TAGE-SC-L obteve número médio de erros de predição por mil instruções (MPKI) 43\% inferior ao de um GShare de mesmo tamanho. Os valores reportados são médias sobre o conjunto completo de traços, sem distinção por tipo de aplicação. Além disso, três orçamentos são insuficientes para identificar o ponto a partir do qual a vantagem do TAGE se manifesta.
- 
-O custo associado à latência de predição é analisado em \cite{jimenez:00}. Por meio do simulador SimpleScalar e de dez programas do SPECint 2000, os autores demonstram que o número de instruções por ciclo (IPC) obtido com o GShare aumenta com o tamanho da tabela apenas enquanto o acesso é concluído em um único ciclo. Quando tabelas maiores passam a demandar dois ou três ciclos de acesso, o IPC diminui, ainda que a acurácia seja superior. Os autores concluem que o aumento do atraso do preditor em favor da acurácia não se mostrou vantajoso nos cenários avaliados. Esse resultado aponta uma limitação a ser considerada no presente estudo: o orçamento em bits tende a subestimar o custo efetivo de preditores de maior porte.
- 
-Em \cite{lin:19}, os erros de predição remanescentes no TAGE-SC-L são caracterizados com os programas do SPECint 2017 e o simulador ChampSim. A ampliação do armazenamento de 8 KB para 64 KB resultou em ganho de apenas 2,7\% de IPC. A diferença entre os programas foi acentuada: a acurácia foi de 0,921 no \textit{mcf} e de 0,997 no \textit{xalancbmk}, e, em média, dez desvios estáticos responderam por mais da metade dos erros em cada trecho analisado. Os resultados sugerem que o retorno obtido com o aumento do orçamento depende da aplicação. O estudo considera exclusivamente o TAGE-SC-L, sem um preditor de menor complexidade como referência.
- 
-Nenhum dos trabalhos analisados compara diretamente o GShare e o TAGE em múltiplos orçamentos de hardware com resultados discriminados por perfil de aplicação. A análise por tamanho de tabela em \cite{mcfarling:93} é anterior ao TAGE, os estudos em \cite{seznec:06} e \cite{lin:19} não avaliam o GShare, e a comparação apresentada em \cite{michaud:18} considera apenas a média sobre todos os traços. O presente trabalho realiza essa comparação e investiga, para cada perfil de aplicação, o orçamento a partir do qual o TAGE passa a apresentar vantagem sobre o GShare que justifique sua maior complexidade.
- 
+O GShare foi apresentado por McFarling no contexto de um estudo sobre combinação de preditores \cite{mcfarling:93}. Nesse esquema, o XOR entre o histórico global e o endereço do desvio indexa uma tabela de contadores saturados de 2 bits. A avaliação original empregou dez programas do SPEC89, com os primeiros 10 milhões de instruções de cada programa e tabelas de 32 bytes a 64~KB. A partir de 256 bytes, a melhor configuração do GShare superou a melhor configuração do GSelect por uma margem pequena. Abaixo desse tamanho, a interferência entre desvios que compartilham contadores anulou o benefício do histórico global. O estudo também mostrou que a acurácia varia entre programas com uma mesma tabela. Esses resultados motivam a análise por orçamento e por aplicação, mas a avaliação é anterior ao TAGE e considera somente acurácia.
+
+Seznec e Michaud propuseram o TAGE para explorar correlações de desvios em diferentes escalas de histórico \cite{seznec:06}. O preditor combina uma tabela base sem \textit{tags} a tabelas com \textit{tags} parciais, cujos históricos formam uma série geométrica. A predição é fornecida pela tabela de maior histórico que contém uma \textit{tag} coincidente. A avaliação usou os 20 traços da primeira edição do \textit{Championship Branch Prediction} e orçamentos entre 32 kbits e 1 Mbit. Nesses experimentos, o TAGE obteve menos erros que O-GEHL e PPM-like em orçamentos equivalentes. Os autores também discutiram custos que a contagem de bits não representa, como os comparadores de \textit{tag} e o atraso de acesso. A comparação não inclui o GShare nem mede o IPC de um núcleo completo.
+
+Michaud apresentou uma comparação histórica que inclui GShare e TAGE-SC-L ao propor o BATAGE \cite{michaud:18}. Os resultados cobrem orçamentos de 8~KB, 32~KB e 64~KB sobre os traços do CBP 2016. Com 64~KB, o TAGE-SC-L apresentou MPKI médio 43\% menor que o GShare de mesmo orçamento. Esse número não deve ser atribuído ao TAGE puro, pois o TAGE-SC-L acrescenta um corretor estatístico e um preditor de laços. Além disso, os resultados aparecem como médias sobre o conjunto de traços, sem separar perfis de aplicação. Três orçamentos também não permitem localizar com detalhe o ponto a partir do qual a vantagem aparece ou deixa de crescer.
+
+O custo da latência de predição foi analisado por Jiménez, Keckler e Lin \cite{jimenez:00}. Com o GShare, os autores mostraram que o IPC aumenta com o tamanho da tabela quando o acesso permanece em um ciclo. Sob modelos de atraso realistas, o IPC cai quando estruturas maiores passam a exigir dois ou três ciclos, apesar da maior acurácia. O trabalho avaliou técnicas para tolerar esse atraso, como cache da tabela de histórico, \textit{overriding} e \textit{cascading lookahead}. Esse resultado delimita o sentido de custo no presente estudo: a comparação em bits mede armazenamento, mas não representa área, energia ou caminho crítico. Por isso, as conclusões sobre custo-benefício valem para o modelo de predição em um ciclo adotado nas simulações.
+
+Lin e Tarsa investigaram os erros que permanecem no TAGE-SC-L com o SPECint 2017 e aplicações de grande \textit{footprint}, usando o ChampSim \cite{lin:19}. Ampliar o armazenamento de 8~KB para 64~KB produziu ganho de apenas 2,7\% de IPC, mesmo sem cobrar latência adicional. A acurácia variou de 0,921 no \textit{mcf} a 0,997 no \textit{xalancbmk} na caracterização do SPECint 2017. Os autores identificaram dois grupos de erros: desvios sistematicamente difíceis de prever e desvios raros, cuja baixa frequência dificulta o aprendizado. O resultado mostra que aumentar tabelas não resolve todas as causas de erro e que a média do conjunto esconde diferenças entre aplicações. O estudo, porém, analisa o TAGE-SC-L sem compará-lo a um preditor mais simples sob os mesmos orçamentos.
+
+A procedência dos traços também interfere na comparação entre cargas de trabalho. Feliu et al. revisaram a conversão de traços industriais para o formato do ChampSim e mostraram que a conversão original não preservava aspectos relevantes da execução \cite{feliu:23}. As diferenças corrigidas afetam medições de desempenho, o que levou os autores a disponibilizar traços convertidos por um método aprimorado. O presente trabalho usa esse conjunto nos programas de servidor e registra sua origem. Esse cuidado evita atribuir ao preditor diferenças causadas por falhas conhecidas da conversão, embora não elimine as diferenças de arquitetura e de protocolo entre SPEC CPU2017 e IPC-1.
+
+Em conjunto, esses trabalhos estabelecem os mecanismos do GShare e do TAGE, demonstram a influência do tamanho das tabelas e mostram que acurácia não basta para prever o IPC. Eles não fornecem, contudo, uma comparação direta entre GShare e TAGE puro em oito orçamentos, com resultados separados por perfil e com um critério explícito para o orçamento de equilíbrio. O presente estudo preenche essa lacuna no conjunto analisado. A análise inclui o armazenamento efetivo de cada configuração, os resultados individuais dos programas, a comparação com GShare de orçamento duas ou quatro vezes maior e uma verificação do aquecimento do TAGE de 128~KB.
+
 \par\endgroup
 
 \section{Metodologia e procedimento experimental}
