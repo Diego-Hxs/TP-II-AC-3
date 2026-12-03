@@ -1,0 +1,12 @@
+{
+  "priority": "1",
+  "job_id": "627.cam4_s__gshare__1k__w50M_s100M",
+  "kind": "main",
+  "trace": "627.cam4_s-490B.champsimtrace.xz",
+  "program": "627.cam4_s",
+  "suite": "spec17",
+  "predictor": "gshare",
+  "budget_kb": "1",
+  "warmup": "50000000",
+  "sim": "100000000"
+}

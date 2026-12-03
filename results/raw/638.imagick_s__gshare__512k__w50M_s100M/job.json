@@ -1,0 +1,12 @@
+{
+  "priority": "2",
+  "job_id": "638.imagick_s__gshare__512k__w50M_s100M",
+  "kind": "extra",
+  "trace": "638.imagick_s-10316B.champsimtrace.xz",
+  "program": "638.imagick_s",
+  "suite": "spec17",
+  "predictor": "gshare",
+  "budget_kb": "512",
+  "warmup": "50000000",
+  "sim": "100000000"
+}

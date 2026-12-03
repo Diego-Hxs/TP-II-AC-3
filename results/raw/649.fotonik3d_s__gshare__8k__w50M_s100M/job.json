@@ -1,0 +1,12 @@
+{
+  "priority": "1",
+  "job_id": "649.fotonik3d_s__gshare__8k__w50M_s100M",
+  "kind": "main",
+  "trace": "649.fotonik3d_s-10881B.champsimtrace.xz",
+  "program": "649.fotonik3d_s",
+  "suite": "spec17",
+  "predictor": "gshare",
+  "budget_kb": "8",
+  "warmup": "50000000",
+  "sim": "100000000"
+}

@@ -1,0 +1,12 @@
+{
+  "priority": "2",
+  "job_id": "600.perlbench_s__gshare__256k__w50M_s100M",
+  "kind": "extra",
+  "trace": "600.perlbench_s-1273B.champsimtrace.xz",
+  "program": "600.perlbench_s",
+  "suite": "spec17",
+  "predictor": "gshare",
+  "budget_kb": "256",
+  "warmup": "50000000",
+  "sim": "100000000"
+}

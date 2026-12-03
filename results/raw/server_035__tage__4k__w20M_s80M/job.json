@@ -1,0 +1,12 @@
+{
+  "priority": "1",
+  "job_id": "server_035__tage__4k__w20M_s80M",
+  "kind": "main",
+  "trace": "server_035.champsimtrace.xz",
+  "program": "server_035",
+  "suite": "server",
+  "predictor": "tage",
+  "budget_kb": "4",
+  "warmup": "20000000",
+  "sim": "80000000"
+}

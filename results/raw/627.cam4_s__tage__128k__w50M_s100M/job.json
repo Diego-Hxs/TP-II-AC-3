@@ -1,0 +1,12 @@
+{
+  "priority": "0",
+  "job_id": "627.cam4_s__tage__128k__w50M_s100M",
+  "kind": "warmcheck",
+  "trace": "627.cam4_s-490B.champsimtrace.xz",
+  "program": "627.cam4_s",
+  "suite": "spec17",
+  "predictor": "tage",
+  "budget_kb": "128",
+  "warmup": "50000000",
+  "sim": "100000000"
+}

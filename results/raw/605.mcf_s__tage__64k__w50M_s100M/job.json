@@ -1,0 +1,12 @@
+{
+  "priority": "1",
+  "job_id": "605.mcf_s__tage__64k__w50M_s100M",
+  "kind": "main",
+  "trace": "605.mcf_s-994B.champsimtrace.xz",
+  "program": "605.mcf_s",
+  "suite": "spec17",
+  "predictor": "tage",
+  "budget_kb": "64",
+  "warmup": "50000000",
+  "sim": "100000000"
+}
