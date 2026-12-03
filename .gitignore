@@ -5,6 +5,7 @@ traces/files/
 
 # saídas que podem ser regeneradas
 results/raw/*/log.txt
+results/*-console.log
 
 # LaTeX
 *.aux
