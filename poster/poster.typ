@@ -160,7 +160,7 @@
         #bullet[O ChampSim mantém a predição em um ciclo. Área, energia e latência de acesso não entram no custo em bits.]
         #bullet[Cada programa tem um traço. Os servidores do IPC-1 vêm de AArch64, usam protocolo mais curto (20M + 80M) e são 11 dos 12 programas de grande #emph[footprint].]
         #bullet[As sete tabelas do TAGE ficam fixas (98,05% do orçamento usado), o que deixa poucas entradas em 1 e 2 KB.]
-        #bullet[Os dois preditores usam o mesmo aquecimento (50M no SPEC, 20M nos servidores). A variação acima de 1% em 2 de 4 programas mistura treino e mudança de fase.]
+        #bullet[Os dois preditores usam o mesmo aquecimento (50M no SPEC, 20M nos servidores). O MPKI do TAGE de 128 KB não converge ao dobrar o aquecimento, sinal de mudança de fase, mas o teste não separa os dois efeitos.]
       ]
 
       #section([Referências])[
@@ -196,7 +196,7 @@
           [Orçamentos], [1, 2, 4, 8, 16, 32, 64 e 128 KB para os dois preditores],
           [Extras], [GShare de 256 e 512 KB para comparação com TAGE de B/2 e B/4],
           [Métricas], [MPKI médio aritmético e IPC médio geométrico por perfil],
-          [Aquecimento extra], [TAGE de 128 KB com 50M e 100M em quatro programas],
+          [Aquecimento extra], [TAGE de 128 KB com 50M, 100M e 200M em quatro programas],
         )
       ]
 
@@ -228,14 +228,14 @@
         inset: 2.3mm,
         stroke: (x: none, y: 0.5pt + lightgray),
         align: (left, right, right, right),
-        [#text(weight: "bold")[MPKI]], [#text(weight: "bold")[50M]], [#text(weight: "bold")[100M]], [#text(weight: "bold")[Variação]],
-        [mcf], [14,22], [14,33], [+0,78%],
-        [cam4], [4,40], [4,97], [#text(fill: orange)[+12,91%]],
-        [exchange2], [1,68], [1,66], [#text(fill: orange)[−1,07%]],
-        [fotonik3d], [0,0008], [0,0008], [0,00%],
+        [#text(weight: "bold")[MPKI / aquecimento]], [#text(weight: "bold")[50M]], [#text(weight: "bold")[100M]], [#text(weight: "bold")[200M]],
+        [mcf], [14,22], [14,33], [#text(fill: orange)[15,57]],
+        [cam4], [4,40], [#text(fill: orange)[4,97]], [#text(fill: orange)[5,93]],
+        [exchange2], [1,68], [1,66], [1,62],
+        [fotonik3d], [0,0008], [0,0008], [0,0033],
       )
       #block(width: 100%, below: 5mm)[
-        #small[#emph[Fonte:] results/results.csv, quatro pares warmcheck. Mais aquecimento também desloca a janela de medição. No cam4 o MPKI #emph[subiu], o que indica mudança de fase, e não subtreino. Nenhum $B^*$ depende do ponto de 128 KB.]
+        #small[#emph[Fonte:] results/raw, jobs warmcheck (medição sempre de 100M). Cada dobra do aquecimento empurra a janela medida (50–150M, 100–200M, 200–300M). O MPKI não converge: no mcf e no cam4 ele #emph[sobe] a cada passo, o que indica mudança de fase, e não subtreino. Nenhum $B^*$ depende do ponto de 128 KB.]
       ]
 
       #block(width: 100%, fill: pale, inset: 4mm)[
