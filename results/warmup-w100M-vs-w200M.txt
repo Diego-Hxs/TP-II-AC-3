@@ -1,0 +1,12 @@
+programa                     base    dobrado   variação  situação
+605.mcf_s               14.333340  15.568390   +8.6166%  ACIMA DO LIMITE
+627.cam4_s               4.972930   5.926870  +19.1827%  ACIMA DO LIMITE
+648.exchange2_s          1.657740   1.618190   -2.3858%  ACIMA DO LIMITE
+649.fotonik3d_s          0.000830   0.003300 +297.5904%  ACIMA DO LIMITE
+ERRO: 4 problema(s). Se alguma variação exceder 1.00%, revise o aquecimento.
+Conforme o README: python3 scripts/make_jobs.py --warmup 100000000
+
+Teste complementar com medição fixa em 100M: a variação não diminui ao dobrar de novo o aquecimento
+e sobe em mcf, cam4 e fotonik3d. Isso é incompatível com subtreino puro e compatível com mudança
+de fase da janela medida (50-150M, 100-200M, 200-300M). O teste não separa os dois efeitos.
+O results.csv continua com o protocolo de 50M para os dois preditores.

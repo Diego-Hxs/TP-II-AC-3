@@ -1,0 +1,12 @@
+{
+  "priority": "0",
+  "job_id": "649.fotonik3d_s__tage__128k__w200M_s100M",
+  "kind": "warmcheck",
+  "trace": "649.fotonik3d_s-10881B.champsimtrace.xz",
+  "program": "649.fotonik3d_s",
+  "suite": "spec17",
+  "predictor": "tage",
+  "budget_kb": "128",
+  "warmup": "200000000",
+  "sim": "100000000"
+}
