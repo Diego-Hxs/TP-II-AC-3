@@ -1,0 +1,13 @@
+metric,profile,n_programs,tau,tau_pct,b_star_kb,b_star_label,b_star_log2,b_star_censored,b_prim_kb,b_prim_label,b_prim_log2,b_prim_censored,qualifying_budgets,qualifying_str
+mpki,dependente_de_dados,10,0.05,5.0,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+mpki,dependente_de_dados,10,0.1,10.0,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+mpki,dependente_de_dados,10,0.2,20.0,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+mpki,global,35,0.05,5.0,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+mpki,global,35,0.1,10.0,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+mpki,global,35,0.2,20.0,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+mpki,grande_footprint,12,0.05,5.0,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+mpki,grande_footprint,12,0.1,10.0,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+mpki,grande_footprint,12,0.2,20.0,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+mpki,regular,13,0.05,5.0,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+mpki,regular,13,0.1,10.0,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+mpki,regular,13,0.2,20.0,128,128 KB,7.0,none,128,128 KB,7.0,none,[128],128

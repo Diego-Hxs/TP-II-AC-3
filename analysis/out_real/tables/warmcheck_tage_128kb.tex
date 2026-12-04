@@ -1,0 +1,16 @@
+\begin{table}[htb]
+\centering
+\caption{Sensibilidade do TAGE de 128 KB ao dobrar o aquecimento de 50M para 100M instruções.}
+\label{tab:warmcheck}
+\small
+\begin{tabular}{l r r r r l}
+\hline
+Programa & MPKI 50M & MPKI 100M & Var. MPKI (\%) & Var. IPC (\%) & Situação \\
+\hline
+605.mcf\_s & 14,22 & 14,33 & 0,78 & -4,47 & ok \\
+627.cam4\_s & 4,40 & 4,97 & 12,91 & -1,31 & ACIMA DO LIMITE \\
+648.exchange2\_s & 1,68 & 1,66 & -1,07 & -0,53 & ACIMA DO LIMITE \\
+649.fotonik3d\_s & 0,00 & 0,00 & 0,00 & -0,04 & ok \\
+\hline
+\end{tabular}
+\end{table}

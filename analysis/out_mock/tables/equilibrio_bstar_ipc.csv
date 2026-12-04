@@ -1,0 +1,13 @@
+metric,profile,n_programs,tau,tau_pct,b_star_kb,b_star_label,b_star_log2,b_star_censored,b_prim_kb,b_prim_label,b_prim_log2,b_prim_censored,qualifying_budgets,qualifying_str
+ipc,dependente_de_dados,10,0.01,1.0,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+ipc,dependente_de_dados,10,0.02,2.0,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+ipc,dependente_de_dados,10,0.05,5.0,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+ipc,global,35,0.01,1.0,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+ipc,global,35,0.02,2.0,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+ipc,global,35,0.05,5.0,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+ipc,grande_footprint,12,0.01,1.0,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+ipc,grande_footprint,12,0.02,2.0,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+ipc,grande_footprint,12,0.05,5.0,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+ipc,regular,13,0.01,1.0,64,64 KB,6.0,none,64,64 KB,6.0,none,"[64, 128]","64,128"
+ipc,regular,13,0.02,2.0,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+ipc,regular,13,0.05,5.0,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum

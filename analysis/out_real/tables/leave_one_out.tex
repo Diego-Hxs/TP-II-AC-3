@@ -1,0 +1,47 @@
+\begin{table}[htb]
+\centering
+\caption{Análise de estabilidade leave-one-out excluindo 1 dos 35 programas por vez.}
+\label{tab:loo}
+\small
+\begin{tabular}{l l l r l r}
+\hline
+Programa excluído & Perfil & Veredito LOO & Mantém veredito? & Mudanças em B* & Máx |ΔG(B)| (pp) \\
+\hline
+600.perlbench\_s & Regular & SUSTENTADA\_BASE & True & nenhuma & 0,05 \\
+602.gcc\_s & Grande footprint & SUSTENTADA\_BASE & True & nenhuma & 0,72 \\
+603.bwaves\_s & Dependente de dados & SUSTENTADA\_BASE & True & nenhuma & 1,37 \\
+605.mcf\_s & Dependente de dados & SUSTENTADA\_BASE & True & tau=5\%:$\leq$  1 KB & 0,62 \\
+607.cactuBSSN\_s & Regular & SUSTENTADA\_BASE & True & nenhuma & 0,29 \\
+619.lbm\_s & Regular & SUSTENTADA\_BASE & True & nenhuma & 0,29 \\
+620.omnetpp\_s & Dependente de dados & SUSTENTADA\_BASE & True & tau=5\%:$\leq$  1 KB & 0,55 \\
+621.wrf\_s & Regular & SUSTENTADA\_BASE & True & nenhuma & 0,21 \\
+623.xalancbmk\_s & Regular & SUSTENTADA\_BASE & True & nenhuma & 0,23 \\
+625.x264\_s & Regular & SUSTENTADA\_BASE & True & nenhuma & 0,19 \\
+627.cam4\_s & Dependente de dados & SUSTENTADA\_BASE & True & tau=5\%:$\leq$  1 KB & 1,03 \\
+628.pop2\_s & Regular & SUSTENTADA\_BASE & True & nenhuma & 0,17 \\
+631.deepsjeng\_s & Dependente de dados & SUSTENTADA\_BASE & True & nenhuma & 0,36 \\
+638.imagick\_s & Regular & SUSTENTADA\_BASE & True & nenhuma & 0,29 \\
+641.leela\_s & Dependente de dados & SUSTENTADA\_BASE & True & nenhuma & 0,83 \\
+644.nab\_s & Dependente de dados & SUSTENTADA\_BASE & True & nenhuma & 1,38 \\
+648.exchange2\_s & Dependente de dados & SUSTENTADA\_BASE & True & nenhuma & 0,34 \\
+649.fotonik3d\_s & Regular & SUSTENTADA\_BASE & True & nenhuma & 0,29 \\
+654.roms\_s & Regular & SUSTENTADA\_BASE & True & nenhuma & 0,29 \\
+657.xz\_s & Dependente de dados & SUSTENTADA\_BASE & True & nenhuma & 0,35 \\
+server\_003 & Grande footprint & SUSTENTADA\_BASE & True & nenhuma & 0,77 \\
+server\_009 & Grande footprint & SUSTENTADA\_BASE & True & nenhuma & 1,01 \\
+server\_011 & Grande footprint & SUSTENTADA\_BASE & True & nenhuma & 1,00 \\
+server\_012 & Grande footprint & SUSTENTADA\_BASE & True & nenhuma & 1,05 \\
+server\_013 & Grande footprint & SUSTENTADA\_BASE & True & nenhuma & 0,99 \\
+server\_015 & Regular & SUSTENTADA\_BASE & True & nenhuma & 1,39 \\
+server\_016 & Grande footprint & SUSTENTADA\_BASE & True & nenhuma & 0,70 \\
+server\_017 & Regular & SUSTENTADA\_BASE & True & nenhuma & 0,17 \\
+server\_018 & Dependente de dados & SUSTENTADA\_BASE & True & tau=5\%:$\leq$  1 KB & 0,52 \\
+server\_022 & Regular & SUSTENTADA\_BASE & True & nenhuma & 0,23 \\
+server\_023 & Grande footprint & SUSTENTADA\_BASE & True & nenhuma & 1,19 \\
+server\_025 & Grande footprint & SUSTENTADA\_BASE & True & nenhuma & 1,19 \\
+server\_027 & Grande footprint & SUSTENTADA\_BASE & True & nenhuma & 1,42 \\
+server\_035 & Grande footprint & SUSTENTADA\_BASE & True & nenhuma & 2,44 \\
+server\_038 & Grande footprint & SUSTENTADA\_BASE & True & tau=5\%:2 KB & 3,08 \\
+\hline
+\end{tabular}
+\end{table}

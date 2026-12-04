@@ -1,0 +1,151 @@
+pct_F,pct_H,pct_M,n_grande_footprint,n_dependente_de_dados,n_regular,base_verdict,consistent_pairs
+65,40,40,12,10,13,SUSTENTADA_BASE,grande_footprint < regular
+70,40,40,11,10,14,SUSTENTADA_BASE,grande_footprint < regular
+65,50,50,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,50,50,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+60,50,50,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+65,45,50,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,50,45,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,50,55,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,55,50,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,45,50,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,50,45,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,50,55,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,55,50,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+75,50,50,9,10,16,INCONCLUSIVA,nenhum
+55,50,50,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+60,45,50,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,50,45,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,50,55,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,55,50,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+65,40,50,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,45,45,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,45,55,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,50,40,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,50,60,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,55,45,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,55,55,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,60,50,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,40,50,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,45,45,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,45,55,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,50,40,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,50,60,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,55,45,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,55,55,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,60,50,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+75,45,50,9,10,16,INCONCLUSIVA,nenhum
+75,50,45,9,10,16,INCONCLUSIVA,nenhum
+75,50,55,9,10,16,INCONCLUSIVA,nenhum
+75,55,50,9,9,17,INCONCLUSIVA,nenhum
+55,45,50,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,50,45,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,50,55,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,55,50,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+60,40,50,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,45,45,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,45,55,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,50,40,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,50,60,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,55,45,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,55,55,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,60,50,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+65,40,45,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,40,55,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,45,40,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,45,60,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,55,40,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,55,60,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,60,45,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,60,55,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,40,45,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,40,55,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,45,40,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,45,60,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,55,40,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,55,60,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,60,45,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,60,55,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+75,40,50,9,10,16,INCONCLUSIVA,nenhum
+75,45,45,9,10,16,INCONCLUSIVA,nenhum
+75,45,55,9,10,16,INCONCLUSIVA,nenhum
+75,50,40,9,10,16,INCONCLUSIVA,nenhum
+75,50,60,9,10,16,INCONCLUSIVA,nenhum
+75,55,45,9,9,17,INCONCLUSIVA,nenhum
+75,55,55,9,9,17,INCONCLUSIVA,nenhum
+75,60,50,9,9,17,INCONCLUSIVA,nenhum
+55,40,50,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,45,45,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,45,55,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,50,40,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,50,60,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,55,45,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,55,55,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,60,50,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+60,40,45,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,40,55,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,45,40,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,45,60,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,55,40,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,55,60,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,60,45,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,60,55,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+65,40,60,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,60,40,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+65,60,60,12,9,14,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,40,60,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,60,40,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+70,60,60,11,9,15,SUSTENTADA_BASE,dependente_de_dados < regular; grande_footprint < regular
+75,40,45,9,10,16,INCONCLUSIVA,nenhum
+75,40,55,9,10,16,INCONCLUSIVA,nenhum
+75,45,40,9,10,16,INCONCLUSIVA,nenhum
+75,45,60,9,10,16,INCONCLUSIVA,nenhum
+75,55,40,9,9,17,INCONCLUSIVA,nenhum
+75,55,60,9,9,17,INCONCLUSIVA,nenhum
+75,60,45,9,9,17,INCONCLUSIVA,nenhum
+75,60,55,9,9,17,INCONCLUSIVA,nenhum
+55,40,45,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,40,55,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,45,40,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,45,60,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,55,40,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,55,60,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,60,45,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,60,55,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+60,40,40,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,40,60,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,60,40,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+60,60,60,15,9,11,SUSTENTADA_BASE,dependente_de_dados < regular
+75,40,40,9,11,15,INCONCLUSIVA,nenhum
+75,40,60,9,10,16,INCONCLUSIVA,nenhum
+75,60,40,9,9,17,INCONCLUSIVA,nenhum
+75,60,60,9,9,17,INCONCLUSIVA,nenhum
+55,40,40,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,40,60,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,60,40,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+55,60,60,16,9,10,SUSTENTADA_BASE,dependente_de_dados < regular
+50,50,50,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,45,50,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,50,45,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,50,55,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,55,50,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,40,50,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,45,45,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,45,55,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,50,40,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,50,60,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,55,45,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,55,55,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,60,50,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,40,45,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,40,55,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,45,40,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,45,60,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,55,40,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,55,60,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,60,45,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,60,55,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,40,40,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,40,60,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,60,40,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular
+50,60,60,18,8,9,SUSTENTADA_BASE,dependente_de_dados < regular

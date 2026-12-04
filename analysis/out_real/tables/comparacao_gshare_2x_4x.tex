@@ -1,0 +1,28 @@
+\begin{table}[htb]
+\centering
+\caption{Ganho do TAGE de 64 KB e 128 KB frente ao GShare com 2x e 4x mais armazenamento (até 512 KB).}
+\label{tab:gshare-ampliado}
+\small
+\begin{tabular}{l r r r r r}
+\hline
+Perfil & TAGE (KB) & Mult. & GShare (KB) & Ganho IPC (\%) & Red. MPKI (\%) \\
+\hline
+Dependente de dados & 64 & 2 & 128 & 4,33 & 20,60 \\
+Dependente de dados & 64 & 4 & 256 & 3,91 & 18,77 \\
+Dependente de dados & 128 & 2 & 256 & 4,27 & 20,61 \\
+Dependente de dados & 128 & 4 & 512 & 3,68 & 18,68 \\
+Global (35 programas) & 64 & 2 & 128 & 3,45 & 35,48 \\
+Global (35 programas) & 64 & 4 & 256 & 2,87 & 32,08 \\
+Global (35 programas) & 128 & 2 & 256 & 3,05 & 33,91 \\
+Global (35 programas) & 128 & 4 & 512 & 2,68 & 31,73 \\
+Grande footprint & 64 & 2 & 128 & 5,62 & 61,87 \\
+Grande footprint & 64 & 4 & 256 & 4,32 & 56,56 \\
+Grande footprint & 128 & 2 & 256 & 4,54 & 58,99 \\
+Grande footprint & 128 & 4 & 512 & 3,89 & 55,85 \\
+Regular & 64 & 2 & 128 & 0,84 & 52,77 \\
+Regular & 64 & 4 & 256 & 0,77 & 51,59 \\
+Regular & 128 & 2 & 256 & 0,77 & 51,99 \\
+Regular & 128 & 4 & 512 & 0,83 & 52,47 \\
+\hline
+\end{tabular}
+\end{table}

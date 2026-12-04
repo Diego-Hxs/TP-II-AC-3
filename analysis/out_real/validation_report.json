@@ -1,0 +1,52 @@
+{
+  "input_path": "results/results.csv",
+  "passed": true,
+  "n_rows": 669,
+  "n_programs": 35,
+  "suite_counts": {
+    "spec17": 20,
+    "server": 15
+  },
+  "profile_counts": {
+    "regular": 13,
+    "grande_footprint": 12,
+    "dependente_de_dados": 10
+  },
+  "kind_counts": {
+    "main": 556,
+    "extra": 70,
+    "classify": 35,
+    "warmcheck": 8
+  },
+  "predictor_budgets": {
+    "bimodal": [
+      8
+    ],
+    "gshare": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "tage": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "max_discretization_gap_pct": 1.95,
+  "min_eff_ratio_tage": 0.9805,
+  "errors": [],
+  "warnings": []
+}

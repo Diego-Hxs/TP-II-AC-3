@@ -1,0 +1,36 @@
+excluded_program,suite,profile,base_verdict_loo,preserves_base_verdict,preserves_same_ordered_pair,n_consistent_pairs,consistent_pairs,bstar_changed,bstar_changes,max_abs_delta_gain_ipc_pct,bstar_profile_tau_1%,bstar_profile_tau_2%,bstar_profile_tau_5%
+600.perlbench_s,spec17,regular,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0394,64 KB,> 128 KB,> 128 KB
+602.gcc_s,spec17,grande_footprint,SUSTENTADA_BASE,True,True,2,dependente_de_dados < grande_footprint; dependente_de_dados < regular,True,tau=1%:16 KB,0.0931,16 KB,32 KB,> 128 KB
+603.bwaves_s,spec17,dependente_de_dados,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0747,4 KB,4 KB,16 KB
+605.mcf_s,spec17,dependente_de_dados,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0714,4 KB,4 KB,16 KB
+607.cactuBSSN_s,spec17,regular,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0982,64 KB,> 128 KB,> 128 KB
+619.lbm_s,spec17,regular,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.066,64 KB,> 128 KB,> 128 KB
+620.omnetpp_s,spec17,dependente_de_dados,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.1564,4 KB,4 KB,16 KB
+621.wrf_s,spec17,regular,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0999,64 KB,> 128 KB,> 128 KB
+623.xalancbmk_s,spec17,regular,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0345,64 KB,> 128 KB,> 128 KB
+625.x264_s,spec17,regular,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0752,64 KB,> 128 KB,> 128 KB
+627.cam4_s,spec17,dependente_de_dados,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.1312,4 KB,4 KB,16 KB
+628.pop2_s,spec17,regular,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0614,64 KB,> 128 KB,> 128 KB
+631.deepsjeng_s,spec17,dependente_de_dados,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0799,4 KB,4 KB,16 KB
+638.imagick_s,spec17,regular,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.049,64 KB,> 128 KB,> 128 KB
+641.leela_s,spec17,dependente_de_dados,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.1777,4 KB,4 KB,16 KB
+644.nab_s,spec17,dependente_de_dados,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0456,4 KB,4 KB,16 KB
+648.exchange2_s,spec17,dependente_de_dados,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0601,4 KB,4 KB,16 KB
+649.fotonik3d_s,spec17,regular,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0304,64 KB,> 128 KB,> 128 KB
+654.roms_s,spec17,regular,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0562,64 KB,> 128 KB,> 128 KB
+657.xz_s,spec17,dependente_de_dados,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0877,4 KB,4 KB,16 KB
+server_003,server,grande_footprint,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0983,8 KB,32 KB,> 128 KB
+server_009,server,grande_footprint,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0708,8 KB,32 KB,> 128 KB
+server_011,server,grande_footprint,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0858,8 KB,32 KB,> 128 KB
+server_012,server,grande_footprint,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.061,8 KB,32 KB,> 128 KB
+server_013,server,grande_footprint,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0339,8 KB,32 KB,> 128 KB
+server_015,server,regular,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.1197,64 KB,> 128 KB,> 128 KB
+server_016,server,grande_footprint,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0685,8 KB,32 KB,> 128 KB
+server_017,server,regular,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0259,64 KB,> 128 KB,> 128 KB
+server_018,server,dependente_de_dados,SUSTENTADA_BASE,True,True,2,dependente_de_dados < grande_footprint; dependente_de_dados < regular,True,tau=1%:2 KB,0.1691,2 KB,4 KB,16 KB
+server_022,server,regular,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0564,64 KB,> 128 KB,> 128 KB
+server_023,server,grande_footprint,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0612,8 KB,32 KB,> 128 KB
+server_025,server,grande_footprint,SUSTENTADA_BASE,True,True,2,dependente_de_dados < grande_footprint; dependente_de_dados < regular,True,tau=1%:16 KB,0.0943,16 KB,32 KB,> 128 KB
+server_027,server,grande_footprint,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0488,8 KB,32 KB,> 128 KB
+server_035,server,grande_footprint,SUSTENTADA_BASE,True,True,1,dependente_de_dados < regular,False,nenhuma,0.0381,8 KB,32 KB,> 128 KB
+server_038,server,grande_footprint,SUSTENTADA_BASE,True,True,2,dependente_de_dados < grande_footprint; dependente_de_dados < regular,True,tau=1%:16 KB,0.0978,16 KB,32 KB,> 128 KB

@@ -1,0 +1,13 @@
+metric,profile,n_programs,tau,tau_pct,b_star_kb,b_star_label,b_star_log2,b_star_censored,b_prim_kb,b_prim_label,b_prim_log2,b_prim_censored,qualifying_budgets,qualifying_str
+ipc,dependente_de_dados,10,0.01,1.0,1,<= 1 KB,0.0,low,1,<= 1 KB,0.0,low,"[1, 2, 4, 8, 16, 32, 64, 128]","1,2,4,8,16,32,64,128"
+ipc,dependente_de_dados,10,0.02,2.0,1,<= 1 KB,0.0,low,1,<= 1 KB,0.0,low,"[1, 2, 4, 8, 16, 32, 64, 128]","1,2,4,8,16,32,64,128"
+ipc,dependente_de_dados,10,0.05,5.0,256,> 128 KB,8.0,high,1,<= 1 KB,0.0,low,"[1, 2, 4, 8, 16, 32]","1,2,4,8,16,32"
+ipc,global,35,0.01,1.0,1,<= 1 KB,0.0,low,1,<= 1 KB,0.0,low,"[1, 2, 4, 8, 16, 32, 64, 128]","1,2,4,8,16,32,64,128"
+ipc,global,35,0.02,2.0,1,<= 1 KB,0.0,low,1,<= 1 KB,0.0,low,"[1, 2, 4, 8, 16, 32, 64, 128]","1,2,4,8,16,32,64,128"
+ipc,global,35,0.05,5.0,256,> 128 KB,8.0,high,1,<= 1 KB,0.0,low,"[1, 2, 4, 8, 16, 32]","1,2,4,8,16,32"
+ipc,grande_footprint,12,0.01,1.0,1,<= 1 KB,0.0,low,1,<= 1 KB,0.0,low,"[1, 2, 4, 8, 16, 32, 64, 128]","1,2,4,8,16,32,64,128"
+ipc,grande_footprint,12,0.02,2.0,1,<= 1 KB,0.0,low,1,<= 1 KB,0.0,low,"[1, 2, 4, 8, 16, 32, 64, 128]","1,2,4,8,16,32,64,128"
+ipc,grande_footprint,12,0.05,5.0,1,<= 1 KB,0.0,low,1,<= 1 KB,0.0,low,"[1, 2, 4, 8, 16, 32, 64, 128]","1,2,4,8,16,32,64,128"
+ipc,regular,13,0.01,1.0,256,> 128 KB,8.0,high,1,<= 1 KB,0.0,low,"[1, 2, 4, 8, 16, 32]","1,2,4,8,16,32"
+ipc,regular,13,0.02,2.0,256,> 128 KB,8.0,high,1,<= 1 KB,0.0,low,"[1, 2]","1,2"
+ipc,regular,13,0.05,5.0,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum

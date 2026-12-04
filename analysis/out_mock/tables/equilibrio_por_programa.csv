@@ -1,0 +1,211 @@
+program,suite,profile,metric,tau,tau_pct,gain_at_128kb_pct,b_star_kb,b_star_label,b_star_log2,b_star_censored,b_prim_kb,b_prim_label,b_prim_log2,b_prim_censored,qualifying_budgets,qualifying_str
+600.perlbench_s,spec17,regular,ipc,0.01,1.0,0.9453,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+600.perlbench_s,spec17,regular,ipc,0.02,2.0,0.9453,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+600.perlbench_s,spec17,regular,ipc,0.05,5.0,0.9453,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+600.perlbench_s,spec17,regular,mpki,0.05,5.0,18.6483,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+600.perlbench_s,spec17,regular,mpki,0.1,10.0,18.6483,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+600.perlbench_s,spec17,regular,mpki,0.2,20.0,18.6483,256,> 128 KB,8.0,high,64,64 KB,6.0,none,[64],64
+602.gcc_s,spec17,grande_footprint,ipc,0.01,1.0,4.2522,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+602.gcc_s,spec17,grande_footprint,ipc,0.02,2.0,4.2522,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+602.gcc_s,spec17,grande_footprint,ipc,0.05,5.0,4.2522,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+602.gcc_s,spec17,grande_footprint,mpki,0.05,5.0,30.5512,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+602.gcc_s,spec17,grande_footprint,mpki,0.1,10.0,30.5512,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+602.gcc_s,spec17,grande_footprint,mpki,0.2,20.0,30.5512,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+603.bwaves_s,spec17,dependente_de_dados,ipc,0.01,1.0,9.2507,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+603.bwaves_s,spec17,dependente_de_dados,ipc,0.02,2.0,9.2507,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+603.bwaves_s,spec17,dependente_de_dados,ipc,0.05,5.0,9.2507,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+603.bwaves_s,spec17,dependente_de_dados,mpki,0.05,5.0,50.0944,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+603.bwaves_s,spec17,dependente_de_dados,mpki,0.1,10.0,50.0944,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+603.bwaves_s,spec17,dependente_de_dados,mpki,0.2,20.0,50.0944,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+605.mcf_s,spec17,dependente_de_dados,ipc,0.01,1.0,9.255,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+605.mcf_s,spec17,dependente_de_dados,ipc,0.02,2.0,9.255,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+605.mcf_s,spec17,dependente_de_dados,ipc,0.05,5.0,9.255,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+605.mcf_s,spec17,dependente_de_dados,mpki,0.05,5.0,51.6728,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+605.mcf_s,spec17,dependente_de_dados,mpki,0.1,10.0,51.6728,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+605.mcf_s,spec17,dependente_de_dados,mpki,0.2,20.0,51.6728,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+607.cactuBSSN_s,spec17,regular,ipc,0.01,1.0,2.334,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+607.cactuBSSN_s,spec17,regular,ipc,0.02,2.0,2.334,128,128 KB,7.0,none,128,128 KB,7.0,none,[128],128
+607.cactuBSSN_s,spec17,regular,ipc,0.05,5.0,2.334,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+607.cactuBSSN_s,spec17,regular,mpki,0.05,5.0,23.3496,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+607.cactuBSSN_s,spec17,regular,mpki,0.1,10.0,23.3496,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+607.cactuBSSN_s,spec17,regular,mpki,0.2,20.0,23.3496,128,128 KB,7.0,none,128,128 KB,7.0,none,[128],128
+619.lbm_s,spec17,regular,ipc,0.01,1.0,0.5971,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+619.lbm_s,spec17,regular,ipc,0.02,2.0,0.5971,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+619.lbm_s,spec17,regular,ipc,0.05,5.0,0.5971,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+619.lbm_s,spec17,regular,mpki,0.05,5.0,24.5003,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+619.lbm_s,spec17,regular,mpki,0.1,10.0,24.5003,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+619.lbm_s,spec17,regular,mpki,0.2,20.0,24.5003,128,128 KB,7.0,none,128,128 KB,7.0,none,[128],128
+620.omnetpp_s,spec17,dependente_de_dados,ipc,0.01,1.0,7.3359,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+620.omnetpp_s,spec17,dependente_de_dados,ipc,0.02,2.0,7.3359,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+620.omnetpp_s,spec17,dependente_de_dados,ipc,0.05,5.0,7.3359,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+620.omnetpp_s,spec17,dependente_de_dados,mpki,0.05,5.0,52.2695,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+620.omnetpp_s,spec17,dependente_de_dados,mpki,0.1,10.0,52.2695,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+620.omnetpp_s,spec17,dependente_de_dados,mpki,0.2,20.0,52.2695,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+621.wrf_s,spec17,regular,ipc,0.01,1.0,2.3739,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+621.wrf_s,spec17,regular,ipc,0.02,2.0,2.3739,128,128 KB,7.0,none,128,128 KB,7.0,none,[128],128
+621.wrf_s,spec17,regular,ipc,0.05,5.0,2.3739,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+621.wrf_s,spec17,regular,mpki,0.05,5.0,19.1671,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+621.wrf_s,spec17,regular,mpki,0.1,10.0,19.1671,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+621.wrf_s,spec17,regular,mpki,0.2,20.0,19.1671,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+623.xalancbmk_s,spec17,regular,ipc,0.01,1.0,1.316,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+623.xalancbmk_s,spec17,regular,ipc,0.02,2.0,1.316,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+623.xalancbmk_s,spec17,regular,ipc,0.05,5.0,1.316,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+623.xalancbmk_s,spec17,regular,mpki,0.05,5.0,19.9597,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+623.xalancbmk_s,spec17,regular,mpki,0.1,10.0,19.9597,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+623.xalancbmk_s,spec17,regular,mpki,0.2,20.0,19.9597,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+625.x264_s,spec17,regular,ipc,0.01,1.0,0.4741,256,> 128 KB,8.0,high,64,64 KB,6.0,none,[64],64
+625.x264_s,spec17,regular,ipc,0.02,2.0,0.4741,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+625.x264_s,spec17,regular,ipc,0.05,5.0,0.4741,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+625.x264_s,spec17,regular,mpki,0.05,5.0,21.3697,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+625.x264_s,spec17,regular,mpki,0.1,10.0,21.3697,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+625.x264_s,spec17,regular,mpki,0.2,20.0,21.3697,128,128 KB,7.0,none,128,128 KB,7.0,none,[128],128
+627.cam4_s,spec17,dependente_de_dados,ipc,0.01,1.0,7.9803,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+627.cam4_s,spec17,dependente_de_dados,ipc,0.02,2.0,7.9803,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+627.cam4_s,spec17,dependente_de_dados,ipc,0.05,5.0,7.9803,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+627.cam4_s,spec17,dependente_de_dados,mpki,0.05,5.0,52.8952,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+627.cam4_s,spec17,dependente_de_dados,mpki,0.1,10.0,52.8952,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+627.cam4_s,spec17,dependente_de_dados,mpki,0.2,20.0,52.8952,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+628.pop2_s,spec17,regular,ipc,0.01,1.0,1.8616,32,32 KB,5.0,none,8,8 KB,3.0,none,"[8, 32, 64, 128]","8,32,64,128"
+628.pop2_s,spec17,regular,ipc,0.02,2.0,1.8616,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+628.pop2_s,spec17,regular,ipc,0.05,5.0,1.8616,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+628.pop2_s,spec17,regular,mpki,0.05,5.0,20.1196,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+628.pop2_s,spec17,regular,mpki,0.1,10.0,20.1196,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+628.pop2_s,spec17,regular,mpki,0.2,20.0,20.1196,128,128 KB,7.0,none,128,128 KB,7.0,none,[128],128
+631.deepsjeng_s,spec17,dependente_de_dados,ipc,0.01,1.0,9.2826,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+631.deepsjeng_s,spec17,dependente_de_dados,ipc,0.02,2.0,9.2826,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+631.deepsjeng_s,spec17,dependente_de_dados,ipc,0.05,5.0,9.2826,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+631.deepsjeng_s,spec17,dependente_de_dados,mpki,0.05,5.0,50.1295,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+631.deepsjeng_s,spec17,dependente_de_dados,mpki,0.1,10.0,50.1295,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+631.deepsjeng_s,spec17,dependente_de_dados,mpki,0.2,20.0,50.1295,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+638.imagick_s,spec17,regular,ipc,0.01,1.0,1.147,128,128 KB,7.0,none,128,128 KB,7.0,none,[128],128
+638.imagick_s,spec17,regular,ipc,0.02,2.0,1.147,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+638.imagick_s,spec17,regular,ipc,0.05,5.0,1.147,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+638.imagick_s,spec17,regular,mpki,0.05,5.0,21.6128,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+638.imagick_s,spec17,regular,mpki,0.1,10.0,21.6128,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+638.imagick_s,spec17,regular,mpki,0.2,20.0,21.6128,128,128 KB,7.0,none,128,128 KB,7.0,none,[128],128
+641.leela_s,spec17,dependente_de_dados,ipc,0.01,1.0,10.2223,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+641.leela_s,spec17,dependente_de_dados,ipc,0.02,2.0,10.2223,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+641.leela_s,spec17,dependente_de_dados,ipc,0.05,5.0,10.2223,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+641.leela_s,spec17,dependente_de_dados,mpki,0.05,5.0,50.2116,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+641.leela_s,spec17,dependente_de_dados,mpki,0.1,10.0,50.2116,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+641.leela_s,spec17,dependente_de_dados,mpki,0.2,20.0,50.2116,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+644.nab_s,spec17,dependente_de_dados,ipc,0.01,1.0,8.661,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+644.nab_s,spec17,dependente_de_dados,ipc,0.02,2.0,8.661,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+644.nab_s,spec17,dependente_de_dados,ipc,0.05,5.0,8.661,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+644.nab_s,spec17,dependente_de_dados,mpki,0.05,5.0,50.9504,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+644.nab_s,spec17,dependente_de_dados,mpki,0.1,10.0,50.9504,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+644.nab_s,spec17,dependente_de_dados,mpki,0.2,20.0,50.9504,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+648.exchange2_s,spec17,dependente_de_dados,ipc,0.01,1.0,8.6986,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+648.exchange2_s,spec17,dependente_de_dados,ipc,0.02,2.0,8.6986,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+648.exchange2_s,spec17,dependente_de_dados,ipc,0.05,5.0,8.6986,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+648.exchange2_s,spec17,dependente_de_dados,mpki,0.05,5.0,49.2917,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+648.exchange2_s,spec17,dependente_de_dados,mpki,0.1,10.0,49.2917,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+648.exchange2_s,spec17,dependente_de_dados,mpki,0.2,20.0,49.2917,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+649.fotonik3d_s,spec17,regular,ipc,0.01,1.0,0.9832,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+649.fotonik3d_s,spec17,regular,ipc,0.02,2.0,0.9832,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+649.fotonik3d_s,spec17,regular,ipc,0.05,5.0,0.9832,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+649.fotonik3d_s,spec17,regular,mpki,0.05,5.0,20.8805,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+649.fotonik3d_s,spec17,regular,mpki,0.1,10.0,20.8805,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+649.fotonik3d_s,spec17,regular,mpki,0.2,20.0,20.8805,128,128 KB,7.0,none,128,128 KB,7.0,none,[128],128
+654.roms_s,spec17,regular,ipc,0.01,1.0,0.4962,256,> 128 KB,8.0,high,64,64 KB,6.0,none,[64],64
+654.roms_s,spec17,regular,ipc,0.02,2.0,0.4962,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+654.roms_s,spec17,regular,ipc,0.05,5.0,0.4962,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+654.roms_s,spec17,regular,mpki,0.05,5.0,19.5761,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+654.roms_s,spec17,regular,mpki,0.1,10.0,19.5761,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+654.roms_s,spec17,regular,mpki,0.2,20.0,19.5761,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+657.xz_s,spec17,dependente_de_dados,ipc,0.01,1.0,9.3327,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+657.xz_s,spec17,dependente_de_dados,ipc,0.02,2.0,9.3327,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+657.xz_s,spec17,dependente_de_dados,ipc,0.05,5.0,9.3327,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+657.xz_s,spec17,dependente_de_dados,mpki,0.05,5.0,51.2853,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+657.xz_s,spec17,dependente_de_dados,mpki,0.1,10.0,51.2853,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+657.xz_s,spec17,dependente_de_dados,mpki,0.2,20.0,51.2853,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+server_003,server,grande_footprint,ipc,0.01,1.0,3.0826,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_003,server,grande_footprint,ipc,0.02,2.0,3.0826,64,64 KB,6.0,none,64,64 KB,6.0,none,"[64, 128]","64,128"
+server_003,server,grande_footprint,ipc,0.05,5.0,3.0826,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_003,server,grande_footprint,mpki,0.05,5.0,29.5256,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+server_003,server,grande_footprint,mpki,0.1,10.0,29.5256,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_003,server,grande_footprint,mpki,0.2,20.0,29.5256,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_009,server,grande_footprint,ipc,0.01,1.0,3.8984,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_009,server,grande_footprint,ipc,0.02,2.0,3.8984,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_009,server,grande_footprint,ipc,0.05,5.0,3.8984,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_009,server,grande_footprint,mpki,0.05,5.0,33.2164,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_009,server,grande_footprint,mpki,0.1,10.0,33.2164,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_009,server,grande_footprint,mpki,0.2,20.0,33.2164,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_011,server,grande_footprint,ipc,0.01,1.0,3.3687,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_011,server,grande_footprint,ipc,0.02,2.0,3.3687,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_011,server,grande_footprint,ipc,0.05,5.0,3.3687,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_011,server,grande_footprint,mpki,0.05,5.0,32.2419,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_011,server,grande_footprint,mpki,0.1,10.0,32.2419,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_011,server,grande_footprint,mpki,0.2,20.0,32.2419,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_012,server,grande_footprint,ipc,0.01,1.0,4.2063,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_012,server,grande_footprint,ipc,0.02,2.0,4.2063,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_012,server,grande_footprint,ipc,0.05,5.0,4.2063,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_012,server,grande_footprint,mpki,0.05,5.0,34.594,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_012,server,grande_footprint,mpki,0.1,10.0,34.594,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_012,server,grande_footprint,mpki,0.2,20.0,34.594,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_013,server,grande_footprint,ipc,0.01,1.0,3.5147,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_013,server,grande_footprint,ipc,0.02,2.0,3.5147,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_013,server,grande_footprint,ipc,0.05,5.0,3.5147,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_013,server,grande_footprint,mpki,0.05,5.0,30.5413,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_013,server,grande_footprint,mpki,0.1,10.0,30.5413,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_013,server,grande_footprint,mpki,0.2,20.0,30.5413,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_015,server,regular,ipc,0.01,1.0,0.7269,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_015,server,regular,ipc,0.02,2.0,0.7269,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_015,server,regular,ipc,0.05,5.0,0.7269,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_015,server,regular,mpki,0.05,5.0,21.3396,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+server_015,server,regular,mpki,0.1,10.0,21.3396,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_015,server,regular,mpki,0.2,20.0,21.3396,128,128 KB,7.0,none,128,128 KB,7.0,none,[128],128
+server_016,server,grande_footprint,ipc,0.01,1.0,4.1197,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_016,server,grande_footprint,ipc,0.02,2.0,4.1197,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_016,server,grande_footprint,ipc,0.05,5.0,4.1197,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_016,server,grande_footprint,mpki,0.05,5.0,31.5981,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_016,server,grande_footprint,mpki,0.1,10.0,31.5981,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_016,server,grande_footprint,mpki,0.2,20.0,31.5981,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_017,server,regular,ipc,0.01,1.0,1.2554,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_017,server,regular,ipc,0.02,2.0,1.2554,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_017,server,regular,ipc,0.05,5.0,1.2554,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_017,server,regular,mpki,0.05,5.0,18.3027,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_017,server,regular,mpki,0.1,10.0,18.3027,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_017,server,regular,mpki,0.2,20.0,18.3027,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_018,server,dependente_de_dados,ipc,0.01,1.0,7.3532,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+server_018,server,dependente_de_dados,ipc,0.02,2.0,7.3532,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_018,server,dependente_de_dados,ipc,0.05,5.0,7.3532,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_018,server,dependente_de_dados,mpki,0.05,5.0,52.2665,2,2 KB,1.0,none,2,2 KB,1.0,none,"[2, 4, 8, 16, 32, 64, 128]","2,4,8,16,32,64,128"
+server_018,server,dependente_de_dados,mpki,0.1,10.0,52.2665,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+server_018,server,dependente_de_dados,mpki,0.2,20.0,52.2665,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_022,server,regular,ipc,0.01,1.0,0.6946,256,> 128 KB,8.0,high,64,64 KB,6.0,none,[64],64
+server_022,server,regular,ipc,0.02,2.0,0.6946,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_022,server,regular,ipc,0.05,5.0,0.6946,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_022,server,regular,mpki,0.05,5.0,19.3898,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_022,server,regular,mpki,0.1,10.0,19.3898,32,32 KB,5.0,none,8,8 KB,3.0,none,"[8, 32, 64, 128]","8,32,64,128"
+server_022,server,regular,mpki,0.2,20.0,19.3898,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_023,server,grande_footprint,ipc,0.01,1.0,3.6785,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_023,server,grande_footprint,ipc,0.02,2.0,3.6785,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_023,server,grande_footprint,ipc,0.05,5.0,3.6785,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_023,server,grande_footprint,mpki,0.05,5.0,30.0335,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_023,server,grande_footprint,mpki,0.1,10.0,30.0335,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_023,server,grande_footprint,mpki,0.2,20.0,30.0335,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_025,server,grande_footprint,ipc,0.01,1.0,4.9298,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_025,server,grande_footprint,ipc,0.02,2.0,4.9298,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_025,server,grande_footprint,ipc,0.05,5.0,4.9298,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_025,server,grande_footprint,mpki,0.05,5.0,34.4319,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_025,server,grande_footprint,mpki,0.1,10.0,34.4319,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_025,server,grande_footprint,mpki,0.2,20.0,34.4319,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_027,server,grande_footprint,ipc,0.01,1.0,3.5607,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_027,server,grande_footprint,ipc,0.02,2.0,3.5607,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_027,server,grande_footprint,ipc,0.05,5.0,3.5607,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_027,server,grande_footprint,mpki,0.05,5.0,29.8636,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_027,server,grande_footprint,mpki,0.1,10.0,29.8636,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_027,server,grande_footprint,mpki,0.2,20.0,29.8636,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_035,server,grande_footprint,ipc,0.01,1.0,3.8366,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_035,server,grande_footprint,ipc,0.02,2.0,3.8366,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_035,server,grande_footprint,ipc,0.05,5.0,3.8366,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_035,server,grande_footprint,mpki,0.05,5.0,30.161,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+server_035,server,grande_footprint,mpki,0.1,10.0,30.161,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_035,server,grande_footprint,mpki,0.2,20.0,30.161,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
+server_038,server,grande_footprint,ipc,0.01,1.0,4.2041,4,4 KB,2.0,none,4,4 KB,2.0,none,"[4, 8, 16, 32, 64, 128]","4,8,16,32,64,128"
+server_038,server,grande_footprint,ipc,0.02,2.0,4.2041,16,16 KB,4.0,none,16,16 KB,4.0,none,"[16, 32, 64, 128]","16,32,64,128"
+server_038,server,grande_footprint,ipc,0.05,5.0,4.2041,256,> 128 KB,8.0,high,256,> 128 KB,8.0,high,[],nenhum
+server_038,server,grande_footprint,mpki,0.05,5.0,29.7296,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_038,server,grande_footprint,mpki,0.1,10.0,29.7296,8,8 KB,3.0,none,8,8 KB,3.0,none,"[8, 16, 32, 64, 128]","8,16,32,64,128"
+server_038,server,grande_footprint,mpki,0.2,20.0,29.7296,32,32 KB,5.0,none,32,32 KB,5.0,none,"[32, 64, 128]","32,64,128"
