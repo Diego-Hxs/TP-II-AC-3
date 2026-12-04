@@ -110,6 +110,10 @@ def figure2(data, profiles):
     for ax, xlabel in [(axes[0], "Orçamento nominal (KB)"), (axes[1], "Armazenamento efetivo do TAGE (KB)")]:
         ax.set_xscale("log", base=2)
         ax.axhline(0, color="#626b72", linewidth=0.9)
+        for tau in (1, 2, 5):
+            ax.axhline(tau, color="#626b72", linewidth=0.8, linestyle="--", alpha=0.7)
+            ax.annotate(f"τ={tau}%", xy=(1.0, tau), xycoords=("axes fraction", "data"),
+                        xytext=(2, 0), textcoords="offset points", va="center", fontsize=8, color="#626b72")
         setup_axes(ax, xlabel + " (escala log₂)", "Ganho de IPC do TAGE (%)")
     axes[0].set_xticks(BUDGETS, [str(b) for b in BUDGETS])
     effective_ticks = [data[(programs(profiles, PROFILES[0])[0], "tage", b)]["storage_bits"] / 8192 for b in BUDGETS]
@@ -137,8 +141,12 @@ def figure3(data, profiles):
             gains = [gain_ipc(data, profiles, profile, b, b) for b in BUDGETS]
             values.append(equilibrium(gains, threshold))
             summary.append((profile, threshold, values[-1]))
-        bars = ax.bar(x + (j - 1) * width, values, width, label=f"{threshold}%",
+        bars = ax.bar(x + (j - 1) * width, values, width, label=f"τ = {threshold}%",
                       color=["#9bb4c5", "#356b91", "#c9652b"][j])
+        for bar, v in zip(bars, values):
+            label = ">128" if v == 256 else ("≤1" if v == 1 else str(v))
+            ax.annotate(label, (bar.get_x() + bar.get_width() / 2, v), xytext=(0, 3),
+                        textcoords="offset points", ha="center", fontsize=8, color="#234f70")
     ax.set_yscale("log", base=2)
     ax.set_ylim(0.7, 512)
     # 1 KB e 256 são valores censurados: "≤1" (já vale no menor orçamento) e ">128" (não atinge)
@@ -158,6 +166,10 @@ def figure4(data, profiles):
             gains = [gain_ipc(data, profiles, profile, budget, budget * m) for m in multipliers]
             ax.plot(multipliers, gains, marker="o", markersize=6, linewidth=1.8,
                     color=COLORS[profile], label=LABELS[profile])
+            for m, g in zip(multipliers, gains):
+                below = profile == PROFILES[1]  # dependente de dados embaixo, para não colidir com o grande footprint
+                ax.annotate(f"{g:.2f}%".replace(".", ","), (m, g), xytext=(0, -13 if below else 6),
+                            textcoords="offset points", ha="center", fontsize=8, color=COLORS[profile])
         ax.set_xticks([2, 4], ["2×", "4×"])
         ax.set_xlim(1.7, 4.3)
         ax.axhline(0, color="#626b72", linewidth=0.9)

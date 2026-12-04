@@ -112,7 +112,7 @@
 
         #text(weight: "bold")[Hipótese.] O orçamento a partir do qual o TAGE apresenta vantagem persistente varia entre os perfis.
 
-        #text(weight: "bold")[Critério.] Para cada perfil, calculamos o menor orçamento $B^*$ a partir do qual o ganho de IPC atinge o limiar e permanece acima dele nos orçamentos maiores. Testamos limiares de 1%, 2% e 5%, com uma análise separada para MPKI.
+        #text(weight: "bold")[Critério.] Para cada perfil, $B^*$ é o menor orçamento a partir do qual o ganho de IPC atinge o limiar τ e permanece acima dele nos orçamentos maiores (τ ∈ {1%, 2%, 5%}). A hipótese é sustentada se dois perfis distarem ao menos dois degraus de orçamento (fator 4×), com a mesma ordenação em todos os limiares, e se isso se mantiver ao excluir cada programa.
       ]
 
       #section([Programas e perfis])[
@@ -147,24 +147,20 @@
         A lacuna é a comparação entre GShare e TAGE puro em oito orçamentos, com resultados separados por perfil e análise explícita do ponto de equilíbrio.
       ]
 
-      #section([Limitações])[
-        #bullet[O ChampSim mantém a predição em um ciclo. Área, energia e latência de acesso não entram no custo em bits.]
-        #bullet[Cada programa tem um traço. O recorte pode não representar todas as fases da aplicação.]
-        #bullet[Os traços de servidor vêm de AArch64 e usam outro protocolo (20M + 80M).]
-        #bullet[As sete tabelas do TAGE ficam fixas. Nos menores orçamentos, essa escolha reduz muito o número de entradas.]
-        #bullet[Dobrar o aquecimento variou o MPKI do TAGE de 128 KB acima de 1% em 2 de 4 programas, mas também desloca a janela medida (no cam4 o MPKI subiu). Nenhum $B^*$ depende de 128 KB.]
+      #section([Resultados e veredito])[
+        #text(weight: "bold")[Veredito: hipótese sustentada.] Grande #emph[footprint] tem $B^* <= 1$ KB e Regular, $B^* > 128$ KB, nos três limiares: 8 degraus de distância (fator 256×), sempre na mesma ordem. Dependente de dados tem $B^* <= 1$ KB em 1% e 2%, mas fica abaixo de 5% em 64 e 128 KB.
+
+        #bullet[#text(weight: "bold")[Não há um limiar "a partir do qual".] O TAGE ganha desde 1 KB em todos os perfis, e o ganho cai com mais bits. A exceção é o grande #emph[footprint], com pico de +16% de IPC em 8 KB. Os perfis diferem em quanto o TAGE ganha, não em quando começa a ganhar.]
+        #bullet[#text(weight: "bold")[Robustez.] O veredito se mantém nas 35 exclusões de um programa e em 125 das 150 combinações da grade de classificação. Só com SPEC, se mantém entre Regular e Dependente de dados (o grande #emph[footprint] fica só com o gcc). Pelo primeiro orçamento ($B^*_"prim"$), é inconclusivo.]
+        #bullet[#text(weight: "bold")[Em MPKI, a hipótese é rejeitada.] O TAGE corta pelo menos 17% dos erros em todos os perfis e orçamentos ($B^* <= 2$ KB). O que muda entre perfis é quanto isso vira IPC.]
+        #bullet[#text(weight: "bold")[GShare ampliado.] Contra o GShare de 512 KB (4× mais bits), o TAGE de 128 KB ainda ganha 3,89% (grande #emph[footprint]), 3,68% (dependente de dados) e 0,83% (regular).]
       ]
 
-      #section([Resultados e conclusão])[
-        #text(weight: "bold")[Hipótese sustentada pelo critério.] Regular: $B^* > 128$ KB. Grande #emph[footprint]: $B^* <= 1$ KB, para τ = 1, 2 e 5%. Resiste à exclusão de cada programa e à análise só com SPEC.
-
-        #bullet[#text(weight: "bold")[Não há um limiar "a partir do qual".] O TAGE ganha desde 1 KB em todos os perfis, e o ganho cai com mais bits. A exceção é o grande #emph[footprint], com pico de +16% de IPC em 8 KB.]
-        #bullet[#text(weight: "bold")[Em MPKI, a hipótese é rejeitada.] O TAGE corta pelo menos 22% dos erros em todos os perfis e orçamentos. O que muda entre perfis é quanto isso vira IPC.]
-        #bullet[#text(weight: "bold")[Bits no TAGE valem mais que no GShare.] O TAGE de 64 e 128 KB supera o GShare com 2× e 4× mais bits (+3,7% a +5,6%; menos de 1% no regular).]
-
-        #block(width: 100%, fill: pale, inset: 3mm)[
-          #text(weight: "bold", fill: darkblue)[Conclusão.] O perfil pesa mais que o orçamento. Com muitos desvios estáticos ou difíceis, o TAGE compensa em qualquer tamanho. Em código regular, fica a cerca de 1% do GShare a partir de 32 KB.
-        ]
+      #section([Limitações])[
+        #bullet[O ChampSim mantém a predição em um ciclo. Área, energia e latência de acesso não entram no custo em bits.]
+        #bullet[Cada programa tem um traço. Os servidores do IPC-1 vêm de AArch64, usam protocolo mais curto (20M + 80M) e são 11 dos 12 programas de grande #emph[footprint].]
+        #bullet[As sete tabelas do TAGE ficam fixas (98,05% do orçamento usado), o que deixa poucas entradas em 1 e 2 KB.]
+        #bullet[Os dois preditores usam o mesmo aquecimento (50M no SPEC, 20M nos servidores). A variação acima de 1% em 2 de 4 programas mistura treino e mudança de fase.]
       ]
 
       #section([Referências])[
@@ -188,7 +184,7 @@
           step([3], [Aquecer], [50M ou 20M instruções]),
           step([4], [Medir], [100M ou 80M instruções]),
           step([5], [Comparar], [MPKI, IPC e $B^*$]),
-          step([6], [Verificar], [robustez e aquecimento]),
+          step([6], [Verificar], [LOO, robustez e aquecimento]),
         )
         #v(3mm)
         #table(
@@ -211,7 +207,7 @@
 
       #result_figure(
         [2], [Ganho de IPC do TAGE sobre o GShare], "figures/fig2_ganho_ipc.png",
-        [#emph[Fonte:] results/results.csv. Média geométrica de IPC_TAGE/IPC_GShare menos 1, por perfil.]
+        [#emph[Fonte:] results/results.csv. Média geométrica de IPC_TAGE/IPC_GShare menos 1, por perfil. Linhas tracejadas: limiares de 1%, 2% e 5%.]
       )
 
       #result_figure(
@@ -225,18 +221,25 @@
       )
 
       #block(width: 100%, below: 2mm)[
-        #text(size: 26pt, weight: "bold", fill: blue)[Figura 5. Efeito do aquecimento no TAGE de 128 KB]
+        #text(size: 26pt, weight: "bold", fill: blue)[Figura 5. Aquecimento do TAGE de 128 KB]
       ]
-      #block(width: 100%, height: 165mm, fill: white, stroke: 0.8pt + lightgray, inset: 4mm)[
-        #text(size: 17pt)[MPKI, escala de 0 a 15. Azul: 50M de aquecimento. Laranja: 100M.]
-        #v(3mm)
-        #warmbar([mcf], 14.222870, 14.333340, [14,222870], [14,333340], [+0,78%. Dentro do limite de 1%.], false)
-        #warmbar([cam4], 4.404240, 4.972930, [4,404240], [4,972930], [+12,91%. Acima do limite de 1%.], true)
-        #warmbar([exchange2], 1.675700, 1.657740, [1,675700], [1,657740], [−1,07%. Acima do limite de 1%.], true)
-        #warmbar([fotonik3d], 0.000830, 0.000830, [0,000830], [0,000830], [0,00%. Dentro do limite de 1%.], false)
-      ]
+      #table(
+        columns: (0.34fr, 0.22fr, 0.22fr, 0.22fr),
+        inset: 2.3mm,
+        stroke: (x: none, y: 0.5pt + lightgray),
+        align: (left, right, right, right),
+        [#text(weight: "bold")[MPKI]], [#text(weight: "bold")[50M]], [#text(weight: "bold")[100M]], [#text(weight: "bold")[Variação]],
+        [mcf], [14,22], [14,33], [+0,78%],
+        [cam4], [4,40], [4,97], [#text(fill: orange)[+12,91%]],
+        [exchange2], [1,68], [1,66], [#text(fill: orange)[−1,07%]],
+        [fotonik3d], [0,0008], [0,0008], [0,00%],
+      )
       #block(width: 100%, below: 5mm)[
-        #small[#emph[Fonte:] results/results.csv, quatro pares warmcheck. Mais aquecimento desloca a janela de medição. No cam4 o MPKI subiu, o que indica mudança de fase, e não subtreino. Todas as figuras usam 50M nos dois preditores.]
+        #small[#emph[Fonte:] results/results.csv, quatro pares warmcheck. Mais aquecimento também desloca a janela de medição. No cam4 o MPKI #emph[subiu], o que indica mudança de fase, e não subtreino. Nenhum $B^*$ depende do ponto de 128 KB.]
+      ]
+
+      #block(width: 100%, fill: pale, inset: 4mm)[
+        #text(weight: "bold", fill: darkblue)[Conclusão.] O perfil da aplicação pesa mais que o orçamento. Com muitos desvios estáticos ou difíceis, o TAGE compensa em qualquer tamanho, e investir bits nele rende mais que dobrar ou quadruplicar o GShare. Em código regular, o TAGE fica a cerca de 1% do GShare a partir de 32 KB.
       ]
 
     ],

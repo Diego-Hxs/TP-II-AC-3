@@ -11,10 +11,10 @@ nix-shell poster/shell.nix --run 'python3 poster/make_figures.py && typst compil
 As figuras apresentam:
 
 1. MPKI médio aritmético por orçamento e perfil;
-2. ganho de IPC do TAGE sobre o GShare pela média geométrica das razões por programa;
+2. ganho de IPC do TAGE sobre o GShare pela média geométrica das razões por programa, com os limiares τ tracejados;
 3. menor orçamento com ganho de IPC persistente, para limiares de 1%, 2% e 5%;
 4. ganho de IPC do TAGE de 64 e 128 KB contra o GShare com duas ou quatro vezes mais bits;
-5. MPKI do TAGE de 128 KB com 50M e 100M de aquecimento.
+5. tabela com o MPKI do TAGE de 128 KB com 50M e 100M de aquecimento.
 
 O script usa os resultados de 35 programas e verifica a presença das 630 execuções de avaliação necessárias. Na Figura 3, `≤1` indica que o critério já vale no menor orçamento, e `>128` que o ganho não se manteve acima do limiar até o maior orçamento (os dois são valores censurados).
 
