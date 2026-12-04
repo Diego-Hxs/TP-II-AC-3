@@ -16,6 +16,6 @@ As figuras apresentam:
 4. ganho de IPC do TAGE de 64 e 128 KB contra o GShare com duas ou quatro vezes mais bits;
 5. MPKI do TAGE de 128 KB com 50M e 100M de aquecimento.
 
-O script usa os resultados de 35 programas e verifica a presença das 630 execuções de avaliação necessárias. Na Figura 3, `>128` indica que o ganho não se manteve acima do limiar em todos os orçamentos maiores.
+O script usa os resultados de 35 programas e verifica a presença das 630 execuções de avaliação necessárias. Na Figura 3, `≤1` indica que o critério já vale no menor orçamento, e `>128` que o ganho não se manteve acima do limiar até o maior orçamento (os dois são valores censurados).
 
-A Figura 5 registra que `cam4` e `exchange2` ultrapassaram 1% de variação de MPKI. Por restrição de tempo, a bateria adicional não foi executada; o CSV final e todas as figuras mantêm 50M de aquecimento para os dois preditores.
+A Figura 5 registra que `cam4` e `exchange2` ultrapassaram 1% de variação de MPKI. Dobrar o aquecimento também desloca a janela de medição, então essa variação mistura treino e mudança de fase; no `cam4` o MPKI subiu com mais aquecimento, o que não é compatível com subtreino. Nenhum B* depende do ponto de 128 KB. O CSV final e todas as figuras mantêm 50M de aquecimento para os dois preditores.

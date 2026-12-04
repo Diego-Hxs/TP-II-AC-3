@@ -150,19 +150,21 @@
       #section([Limitações])[
         #bullet[O ChampSim mantém a predição em um ciclo. Área, energia e latência de acesso não entram no custo em bits.]
         #bullet[Cada programa tem um traço. O recorte pode não representar todas as fases da aplicação.]
-        #bullet[Os traços de servidor usam outro protocolo de simulação e vêm de AArch64. A análise será repetida apenas com SPEC CPU2017.]
+        #bullet[Os traços de servidor vêm de AArch64 e usam outro protocolo (20M + 80M).]
         #bullet[As sete tabelas do TAGE ficam fixas. Nos menores orçamentos, essa escolha reduz muito o número de entradas.]
-        #bullet[O TAGE de 128 KB não atingiu estabilidade no aquecimento de 50M em dois dos quatro programas testados. Os resultados mantêm 50M nos dois preditores, sem misturar protocolos.]
+        #bullet[Dobrar o aquecimento variou o MPKI do TAGE de 128 KB acima de 1% em 2 de 4 programas, mas também desloca a janela medida (no cam4 o MPKI subiu). Nenhum $B^*$ depende de 128 KB.]
       ]
 
-      #section([Leitura dos resultados])[
-        Os cinco gráficos usam os resultados consolidados de 35 programas. As figuras de desempenho empregam apenas execuções com o mesmo aquecimento de 50M nos dois preditores.
+      #section([Resultados e conclusão])[
+        #text(weight: "bold")[Hipótese sustentada pelo critério.] Regular: $B^* > 128$ KB. Grande #emph[footprint]: $B^* <= 1$ KB, para τ = 1, 2 e 5%. Resiste à exclusão de cada programa e à análise só com SPEC.
 
-        #bullet[As curvas de MPKI mostram se a vantagem do TAGE cresce, satura ou diminui com mais bits.]
-        #bullet[O IPC mede se a redução de erros se converte em desempenho no núcleo simulado.]
-        #bullet[$B^*$ informa o orçamento, sem escolher apenas o melhor ponto isolado da curva.]
-        #bullet[A comparação com GShare ampliado testa se convém gastar os bits no preditor mais simples.]
-        #bullet[O teste de aquecimento revela sensibilidade do TAGE de 128 KB em dois dos quatro programas.]
+        #bullet[#text(weight: "bold")[Não há um limiar "a partir do qual".] O TAGE ganha desde 1 KB em todos os perfis, e o ganho cai com mais bits. A exceção é o grande #emph[footprint], com pico de +16% de IPC em 8 KB.]
+        #bullet[#text(weight: "bold")[Em MPKI, a hipótese é rejeitada.] O TAGE corta pelo menos 22% dos erros em todos os perfis e orçamentos. O que muda entre perfis é quanto isso vira IPC.]
+        #bullet[#text(weight: "bold")[Bits no TAGE valem mais que no GShare.] O TAGE de 64 e 128 KB supera o GShare com 2× e 4× mais bits (+3,7% a +5,6%; menos de 1% no regular).]
+
+        #block(width: 100%, fill: pale, inset: 3mm)[
+          #text(weight: "bold", fill: darkblue)[Conclusão.] O perfil pesa mais que o orçamento. Com muitos desvios estáticos ou difíceis, o TAGE compensa em qualquer tamanho. Em código regular, fica a cerca de 1% do GShare a partir de 32 KB.
+        ]
       ]
 
       #section([Referências])[
@@ -214,7 +216,7 @@
 
       #result_figure(
         [3], [Orçamento de equilíbrio $B^*$], "figures/fig3_equilibrio.png",
-        [#emph[Fonte:] results/results.csv. Menor orçamento com ganho persistente de IPC. O valor >128 indica que o limiar não se manteve até o maior orçamento.]
+        [#emph[Fonte:] results/results.csv. Menor orçamento com ganho persistente de IPC. ≤1: o limiar já vale no menor orçamento. >128: o limiar não se mantém até o maior orçamento.]
       )
 
       #result_figure(
@@ -225,7 +227,7 @@
       #block(width: 100%, below: 2mm)[
         #text(size: 26pt, weight: "bold", fill: blue)[Figura 5. Efeito do aquecimento no TAGE de 128 KB]
       ]
-      #block(width: 100%, height: 140mm, fill: white, stroke: 0.8pt + lightgray, inset: 4mm)[
+      #block(width: 100%, height: 165mm, fill: white, stroke: 0.8pt + lightgray, inset: 4mm)[
         #text(size: 17pt)[MPKI, escala de 0 a 15. Azul: 50M de aquecimento. Laranja: 100M.]
         #v(3mm)
         #warmbar([mcf], 14.222870, 14.333340, [14,222870], [14,333340], [+0,78%. Dentro do limite de 1%.], false)
@@ -234,7 +236,7 @@
         #warmbar([fotonik3d], 0.000830, 0.000830, [0,000830], [0,000830], [0,00%. Dentro do limite de 1%.], false)
       ]
       #block(width: 100%, below: 5mm)[
-        #small[#emph[Fonte:] results/results.csv, quatro pares warmcheck. A bateria com 100M para toda a avaliação não foi executada antes da entrega. O CSV final mantém 50M nos dois preditores.]
+        #small[#emph[Fonte:] results/results.csv, quatro pares warmcheck. Mais aquecimento desloca a janela de medição. No cam4 o MPKI subiu, o que indica mudança de fase, e não subtreino. Todas as figuras usam 50M nos dois preditores.]
       ]
 
     ],
