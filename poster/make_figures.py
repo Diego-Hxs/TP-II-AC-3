@@ -9,6 +9,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.ticker import FuncFormatter
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "poster/figures"
@@ -69,6 +70,8 @@ def gain_ipc(data, profiles, profile, tage_budget, gshare_budget):
 
 
 def setup_axes(ax, xlabel, ylabel):
+    # vírgula decimal, como no texto do pôster
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",")))
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
     ax.grid(axis="y", color="#d4dce1", linewidth=0.7, alpha=0.75)
@@ -117,7 +120,7 @@ def figure2(data, profiles):
         setup_axes(ax, xlabel + " (escala log₂)", "Ganho de IPC do TAGE (%)")
     axes[0].set_xticks(BUDGETS, [str(b) for b in BUDGETS])
     effective_ticks = [data[(programs(profiles, PROFILES[0])[0], "tage", b)]["storage_bits"] / 8192 for b in BUDGETS]
-    axes[1].set_xticks(effective_ticks, [f"{value:.2f}" for value in effective_ticks])
+    axes[1].set_xticks(effective_ticks, [f"{value:.2f}".replace(".", ",") for value in effective_ticks])
     axes[0].legend(frameon=False, fontsize=9)
     save(fig, "fig2_ganho_ipc.png")
 
@@ -147,12 +150,12 @@ def figure3(data, profiles):
             label = ">128" if v == 256 else ("≤1" if v == 1 else str(v))
             ax.annotate(label, (bar.get_x() + bar.get_width() / 2, v), xytext=(0, 3),
                         textcoords="offset points", ha="center", fontsize=8, color="#234f70")
+    setup_axes(ax, "Perfil e limiar de ganho persistente", "$B^*$ em KB (escala log₂)")
     ax.set_yscale("log", base=2)
     ax.set_ylim(0.7, 512)
     # 1 KB e 256 são valores censurados: "≤1" (já vale no menor orçamento) e ">128" (não atinge)
     ax.set_yticks(BUDGETS + [256], ["≤1"] + [str(b) for b in BUDGETS[1:]] + [">128"])
     ax.set_xticks(x, [LABELS[p] for p in PROFILES])
-    setup_axes(ax, "Perfil e limiar de ganho persistente", "$B^*$ em KB (escala log₂)")
     ax.legend(frameon=False, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 1.02))
     save(fig, "fig3_equilibrio.png")
     return summary

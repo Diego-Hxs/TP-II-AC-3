@@ -1,6 +1,7 @@
 #set page(width: 841mm, height: 1189mm, margin: 0mm)
 #set text(font: "DejaVu Sans", size: 25pt, lang: "pt")
 #set par(justify: true, leading: 0.68em, spacing: 0.9em)
+#show table: set par(justify: false)
 
 #let blue = rgb("356b91")
 #let darkblue = rgb("234f70")
@@ -32,7 +33,7 @@
   ]
 ]
 
-#let result_figure(number, title, file, caption, height: 140mm) = [
+#let result_figure(number, title, file, caption, height: 124mm) = [
   #block(width: 100%, below: 2mm)[
     #text(size: 26pt, weight: "bold", fill: blue)[Figura #number. #title]
   ]
@@ -125,8 +126,8 @@
           align: (left, right, left),
           [#text(weight: "bold")[Perfil]], [#text(weight: "bold")[N]], [#text(weight: "bold")[Critério principal]],
           [Regular], [13], [Demais programas],
-          [Dependente de dados], [10], [Alta fração de desvios pouco polarizados e MPKI elevado],
-          [Grande #emph[footprint]], [12], [Muitos desvios estáticos concentram 90% das execuções],
+          [Dependente de dados], [10], [$H >= 0,12$ (desvios pouco polarizados) e MPKI $>= 5,67$],
+          [Grande #emph[footprint]], [12], [$F >= 1187$ desvios estáticos cobrem 90% das execuções],
         )
         #small[Conjunto: 20 programas do SPEC CPU2017 e 15 traços de servidor do IPC-1.]
       ]
@@ -196,7 +197,7 @@
           [Orçamentos], [1, 2, 4, 8, 16, 32, 64 e 128 KB para os dois preditores],
           [Extras], [GShare de 256 e 512 KB para comparação com TAGE de B/2 e B/4],
           [Métricas], [MPKI médio aritmético e IPC médio geométrico por perfil],
-          [Aquecimento extra], [TAGE de 128 KB com 50M, 100M e 200M em quatro programas],
+          [Aquecimento extra], [TAGE de 128 KB: 50M, 100M e 200M (4 programas)],
         )
       ]
 
@@ -242,6 +243,11 @@
         #text(weight: "bold", fill: darkblue)[Conclusão.] O perfil da aplicação pesa mais que o orçamento. Com muitos desvios estáticos ou difíceis, o TAGE compensa em qualquer tamanho, e investir bits nele rende mais que dobrar ou quadruplicar o GShare. Em código regular, o TAGE fica a cerca de 1% do GShare a partir de 32 KB.
       ]
 
+      #section([Trabalhos futuros])[
+        #bullet[Latência dependente do tamanho (CACTI) e predição sobreposta.]
+        #bullet[TAGE-SC-L; separar treino e fase com mais traços e 250M de medição.]
+      ]
+
     ],
   )
   ]
@@ -254,7 +260,7 @@
       align: (left, center, right),
       [#text(size: 16pt, fill: white)[Arquitetura de Computadores III, TP 2, 2026/2]],
       [#text(size: 16pt, fill: white)[Seminário Científico, PUC Minas]],
-      [#text(size: 14pt, fill: white)[35 programas · 669 execuções · 5 figuras]],
+      [#text(size: 14pt, fill: white)[35 programas · 673 execuções · 5 figuras]],
     )
   ]
 ]
