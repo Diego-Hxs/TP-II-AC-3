@@ -4,9 +4,13 @@
 \usepackage[T1]{fontenc}
 \usepackage[brazilian]{babel}
 \usepackage{amsmath}
+\usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{microtype}
 \setlength{\emergencystretch}{3em}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 
 \title{Análise do Custo-Benefício de Preditores de Desvios GShare e TAGE sob Diferentes Orçamentos de Hardware e Perfis de Aplicação}
 
@@ -19,7 +23,7 @@
   \email{\{rafael.georgetti, vdsmelo\}@sga.pucminas.br}
 }
 
-\begin{document} 
+\begin{document}
 
 \maketitle
 
@@ -75,7 +79,7 @@ O GShare segue \cite{mcfarling:93}: uma tabela de $2^n$ contadores saturados de 
 
 O TAGE segue \cite{seznec:06}, portado do modelo do CBP para o ChampSim. Ele combina um preditor base sem \textit{tags} ($T_0$), de contadores de 2 bits indexados pelo endereço, com $N = 7$ tabelas com \textit{tags} parciais. Os históricos formam a série geométrica $L(i) = \lfloor \alpha^{\,i-1} L(1) + 0{,}5 \rfloor$, com $L = \{5, 9, 15, 25, 44, 76, 130\}$ bits. Cada entrada tem um contador de predição de 3 bits, uma \textit{tag} de $W_i \in \{9, 9, 10, 10, 11, 11, 12\}$ bits e 1 bit de utilidade. Índices e \textit{tags} usam históricos dobrados combinados ao endereço e a um histórico de caminho de 16 bits. A predição vem da tabela de maior histórico com \textit{tag} coincidente (provedor $T_p$), e a segunda tabela coincidente, ou o preditor base, fornece a predição alternativa. Um contador de 4 bits decide se entradas recém-alocadas, com contador fraco, devem ceder à predição alternativa. Após um erro com $p < N$, aloca-se uma entrada com $u = 0$ em uma tabela mais longa, escolhendo a primeira candidata com probabilidade $2/3$ e a segunda com $1/3$; se nenhuma tiver $u = 0$, zeram-se os bits $u$ das tabelas mais longas. O bit de utilidade do provedor é atualizado quando provedor e predição alternativa discordam, e os bits $u$ são zerados periodicamente, a cada $2^{18}$ desvios condicionais. Implementa-se o TAGE puro, sem o corretor estatístico e o preditor de laços do TAGE-SC-L, de modo que os valores de \cite{michaud:18} e \cite{lin:19} não se comparam diretamente aos deste estudo.
 
-O número de tabelas, os comprimentos de histórico e as larguras de \textit{tag} ficam fixos entre os orçamentos, e cada tabela tem tamanho potência de dois. Para cada orçamento nominal $B$, a configuração-base (expoentes $(13, 9, \dots, 9)$, 67.584 bits) é escalada por $2^k$, com o maior $k$ que não excede $B$. Em seguida, o expoente de cada tabela pode variar em $\pm 1$, e adota-se a combinação de maior tamanho que não excede $B$, com desempate pela menor distância à referência e depois pela ordem lexicográfica, regra fixada antes dos experimentos. Restringir o ajuste à vizinhança da referência evita formas degeneradas que penalizariam o TAGE. O ajuste eleva o aproveitamento do orçamento de 51,56\% para 98,05\% em todos os orçamentos (Tabela~\ref{tab:tage-configs}), e o TAGE nunca tem mais bits que o GShare de mesmo orçamento nominal. Como as tabelas ficam fixas, o TAGE tem poucas entradas por tabela em 1 e 2~KB e pode estar em desvantagem artificial nessa faixa.
+O número de tabelas, os comprimentos de histórico e as larguras de \textit{tag} ficam fixos entre os orçamentos, e cada tabela tem tamanho potência de dois. Para cada orçamento nominal $B$, a configuração-base (expoentes $(13, 9, \dots, 9)$, 67.584 bits) é escalada por $2^k$, com o maior $k$ que não excede $B$. Em seguida, o expoente de cada tabela pode variar em $\pm 1$, e adota-se a combinação de maior tamanho que não excede $B$, com desempate pela menor distância à referência e depois pela ordem lexicográfica, regra fixada antes dos experimentos. Restringir o ajuste à vizinhança da referência evita formas degeneradas que penalizariam o TAGE. O ajuste eleva o aproveitamento do orçamento de 51,56\% para 98,05\% em todos os orçamentos (detalhados na Seção~\ref{sec:tage-configs}), e o TAGE nunca tem mais bits que o GShare de mesmo orçamento nominal. Como as tabelas ficam fixas, o TAGE tem poucas entradas por tabela em 1 e 2~KB e pode estar em desvantagem artificial nessa faixa.
 
 O orçamento conta contadores, \textit{tags} e bits de utilidade, mas não os registradores de histórico, o que favorece o TAGE, de históricos mais longos. Avaliam-se 1, 2, 4, 8, 16, 32, 64 e 128~KB, faixa que inclui os orçamentos de \cite{michaud:18} e \cite{lin:19} com maior granularidade. Para a comparação com um GShare maior (Seção~\ref{sec:metricas}), o GShare também roda com 256 e 512~KB.
 
@@ -100,31 +104,32 @@ A combinação escolhida usa os percentis 65 para $F_{min}$ e 40 para $H_{min}$ 
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lcrrr@{\hspace{10pt}}c@{\hspace{10pt}}lcrrr}
-\hline
+\toprule
 \multicolumn{5}{c}{\textbf{SPEC CPU2017} (50M + 100M)} & & \multicolumn{5}{c}{\textbf{Servidor, IPC-1} (20M + 80M)} \\
+\cmidrule(lr){1-5}\cmidrule(lr){7-11}
 Programa & P & $F$ & $H$ & $M_{ref}$ & & Programa & P & $F$ & $H$ & $M_{ref}$ \\
-\hline
-600.perlbench & R & 66 & 0{,}113 & 3{,}13 & & server\_003 & G & 7343 & 0{,}251 & 11{,}37 \\
-602.gcc & G & 3203 & 0{,}368 & 16{,}85 & & server\_009 & G & 4756 & 0{,}092 & 6{,}84 \\
-603.bwaves & D & 30 & 0{,}687 & 18{,}85 & & server\_011 & G & 8579 & 0{,}132 & 7{,}79 \\
-605.mcf & D & 13 & 0{,}213 & 16{,}06 & & server\_012 & G & 5973 & 0{,}093 & 6{,}42 \\
-607.cactuBSSN & R & 27 & 0{,}054 & 0{,}02 & & server\_013 & G & 6659 & 0{,}093 & 6{,}48 \\
-619.lbm & R & 5 & 0{,}317 & 0{,}90 & & server\_015 & R & 497 & 0{,}073 & 4{,}04 \\
-620.omnetpp & D & 251 & 0{,}189 & 8{,}37 & & server\_016 & G & 2293 & 0{,}088 & 5{,}63 \\
-621.wrf & R & 170 & 0{,}258 & 4{,}53 & & server\_017 & R & 1165 & 0{,}119 & 5{,}70 \\
-623.xalancbmk & R & 35 & 0{,}124 & 5{,}32 & & server\_018 & D & 1165 & 0{,}121 & 5{,}85 \\
-625.x264 & R & 29 & 0{,}652 & 4{,}12 & & server\_022 & R & 1185 & 0{,}077 & 4{,}31 \\
-627.cam4 & D & 33 & 0{,}579 & 10{,}67 & & server\_023 & G & 3133 & 0{,}146 & 8{,}25 \\
-628.pop2 & R & 421 & 0{,}092 & 3{,}76 & & server\_025 & G & 3114 & 0{,}148 & 8{,}05 \\
-631.deepsjeng & D & 301 & 0{,}450 & 13{,}07 & & server\_027 & G & 3220 & 0{,}149 & 7{,}97 \\
-638.imagick & R & 3 & 0{,}000 & 0{,}31 & & server\_035 & G & 2029 & 0{,}141 & 8{,}56 \\
-641.leela & D & 154 & 0{,}655 & 20{,}41 & & server\_038 & G & 1208 & 0{,}064 & 4{,}68 \\
-644.nab & D & 15 & 0{,}345 & 13{,}01 & &  &  &  &  &  \\
-648.exchange2 & D & 212 & 0{,}675 & 20{,}99 & &  &  &  &  &  \\
-649.fotonik3d & R & 2 & 0{,}000 & 0{,}80 & &  &  &  &  &  \\
-654.roms & R & 16 & 0{,}088 & 0{,}10 & &  &  &  &  &  \\
-657.xz & D & 33 & 0{,}679 & 14{,}88 & &  &  &  &  &  \\
-\hline
+\midrule
+600.perlbench & R & 66 & 0,113 & 3,13 & & server\_003 & G & 7343 & 0,251 & 11,37 \\
+602.gcc & G & 3203 & 0,368 & 16,85 & & server\_009 & G & 4756 & 0,092 & 6,84 \\
+603.bwaves & D & 30 & 0,687 & 18,85 & & server\_011 & G & 8579 & 0,132 & 7,79 \\
+605.mcf & D & 13 & 0,213 & 16,06 & & server\_012 & G & 5973 & 0,093 & 6,42 \\
+607.cactuBSSN & R & 27 & 0,054 & 0,02 & & server\_013 & G & 6659 & 0,093 & 6,48 \\
+619.lbm & R & 5 & 0,317 & 0,90 & & server\_015 & R & 497 & 0,073 & 4,04 \\
+620.omnetpp & D & 251 & 0,189 & 8,37 & & server\_016 & G & 2293 & 0,088 & 5,63 \\
+621.wrf & R & 170 & 0,258 & 4,53 & & server\_017 & R & 1165 & 0,119 & 5,70 \\
+623.xalancbmk & R & 35 & 0,124 & 5,32 & & server\_018 & D & 1165 & 0,121 & 5,85 \\
+625.x264 & R & 29 & 0,652 & 4,12 & & server\_022 & R & 1185 & 0,077 & 4,31 \\
+627.cam4 & D & 33 & 0,579 & 10,67 & & server\_023 & G & 3133 & 0,146 & 8,25 \\
+628.pop2 & R & 421 & 0,092 & 3,76 & & server\_025 & G & 3114 & 0,148 & 8,05 \\
+631.deepsjeng & D & 301 & 0,450 & 13,07 & & server\_027 & G & 3220 & 0,149 & 7,97 \\
+638.imagick & R & 3 & 0,000 & 0,31 & & server\_035 & G & 2029 & 0,141 & 8,56 \\
+641.leela & D & 154 & 0,655 & 20,41 & & server\_038 & G & 1208 & 0,064 & 4,68 \\
+644.nab & D & 15 & 0,345 & 13,01 & &  &  &  &  &  \\
+648.exchange2 & D & 212 & 0,675 & 20,99 & &  &  &  &  &  \\
+649.fotonik3d & R & 2 & 0,000 & 0,80 & &  &  &  &  &  \\
+654.roms & R & 16 & 0,088 & 0,10 & &  &  &  &  &  \\
+657.xz & D & 33 & 0,679 & 14,88 & &  &  &  &  &  \\
+\bottomrule
 \end{tabular}
 \end{table}
 
@@ -137,7 +142,7 @@ Seja $G_{\mathcal{P}}(B)$ o ganho de IPC do TAGE sobre o GShare de mesmo orçame
 \begin{equation}
   B^{*}_{\mathcal{P}} = \min \{\, B \;:\; G_{\mathcal{P}}(B') \geq \tau \;\; \forall B' \geq B \,\}.
 \end{equation}
-A exigência de persistência evita que um ganho transitório defina o equilíbrio. Como ela pode ocultar uma vantagem que aparece e depois se dissipa, reporta-se também o primeiro orçamento que atinge o limiar, $B^{*,\mathrm{prim}}_{\mathcal{P}} = \min \{ B : G_{\mathcal{P}}(B) \geq \tau \}$. Os casos censurados são ``$\leq$ 1~KB'', quando o critério já vale no menor orçamento, e ``$>$ 128~KB'', quando não é atingido. Analisam-se $\tau \in \{1\%, 2\%, 5\%\}$, sem justificativa teórica para nenhum deles, e define-se o equilíbrio em MPKI de forma análoga, com redução de MPKI de ao menos $\tau_M \in \{5\%, 10\%, 20\%\}$.
+A exigência de persistência evita que um ganho transitório defina o equilíbrio. Como ela pode ocultar uma vantagem que aparece e depois se dissipa, reporta-se também o primeiro orçamento que atinge o limiar, $B^{*,\mathrm{prim}}_{\mathcal{P}} = \min \{ B : G_{\mathcal{P}}(B) \geq \tau \}$. Os casos censurados são ``$\leq$ 1~KB'', quando o critério já vale no menor orçamento, e ``$>$ 128~KB'', quando não é atingido. Analisam-se $\tau \in \{1\%, 2\%, 5\%\}$, sem justificativa teórica para nenhum deles, e define-se o equilíbrio em MPKI de forma análoga, com redução relativa de MPKI de ao menos $\tau_M \in \{5\%, 10\%, 20\%\}$.
 
 A hipótese é avaliada pela ordenação dos perfis segundo $B^{*}_{\mathcal{P}}$ em IPC. Tratam-se os casos censurados de forma conservadora, como 1~KB e 256~KB, e mede-se a distância entre perfis em degraus de $\log_2 B$. Dois perfis diferem de forma relevante se distam ao menos dois degraus (fator 4), margem maior que a defasagem entre tamanho efetivo e nominal. A hipótese é \textbf{sustentada} se, para todo $\tau$, ao menos dois perfis diferirem de forma relevante, com a mesma ordenação em todos os $\tau$, e se isso se mantiver ao excluir cada programa, um por vez. É \textbf{rejeitada} se, para todo $\tau$, todos os perfis distarem no máximo um degrau; nos demais casos, é inconclusiva. Como verificações de robustez, sem alterar o veredito, repete-se a análise com $B^{*,\mathrm{prim}}_{\mathcal{P}}$, com o critério em MPKI, apenas com o SPEC CPU2017 e com as demais combinações da grade de classificação que mantêm ao menos quatro programas por perfil. Não se aplica reamostragem estatística, pois os perfis têm poucos programas.
 
@@ -166,8 +171,6 @@ No total, executaram-se 673 simulações: 35 de classificação, 556 da avaliaç
 
 \section{Resultados}
 \label{sec:resultados}
-% TODO pessoa 5: curvas de ganho por perfil (nominal e efetivo), B* por perfil e por programa,
-% comparação com GShare 2x/4x, veredito.
 
 \subsection{Verificação do aquecimento}
 \label{sec:warmup-results}
@@ -182,30 +185,32 @@ O protocolo previa repetir a avaliação com o aquecimento dobrado. Por restriç
 \label{tab:warmup}
 \footnotesize
 \begin{tabular}{l r r r r r}
-\hline
+\toprule
 Programa & 50M & 100M & 200M & 50M$\rightarrow$100M & 100M$\rightarrow$200M \\
-\hline
+\midrule
 \textit{mcf} & 14,2229 & 14,3333 & 15,5684 & +0,78\% & +8,62\% \\
 \textit{cam4} & 4,4042 & 4,9729 & 5,9269 & +12,91\% & +19,18\% \\
 \textit{exchange2} & 1,6757 & 1,6577 & 1,6182 & $-$1,07\% & $-$2,39\% \\
 \textit{fotonik3d} & 0,0008 & 0,0008 & 0,0033 & 0,00\% & --- \\
-\hline
+\bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Configurações do TAGE por orçamento}
+\label{sec:tage-configs}
 
-A Tabela~\ref{tab:tage-configs} mostra as configurações do TAGE obtidas pela regra de escala da Seção~\ref{sec:arquiteturas}. Em todos os orçamentos, a configuração de referência escalada só por $2^k$ usaria 51,56\% do orçamento nominal, e o ajuste de $\pm 1$ nos expoentes eleva o aproveitamento para 98,05\%, com todas as tabelas em potências de dois e tamanho efetivo sempre abaixo do nominal. A defasagem máxima de 1,95\% fica muito abaixo da margem de dois degraus de orçamento usada no critério da hipótese (Seção~\ref{sec:metricas}).
+A Tabela~\ref{tab:tage-configs} mostra as configurações do TAGE obtidas pela regra de escala da Seção~\ref{sec:arquiteturas}. Em todos os orçamentos, a configuração de referência escalada só por $2^k$ usaria 51,56\% do orçamento nominal, e o ajuste de $\pm 1$ nos expoentes eleva o aproveitamento para 98,05\%, com todas as tabelas em potências de dois e tamanho efetivo sempre abaixo do nominal. A defasagem máxima de 1,95\% equivale a 0,028 degraus de orçamento, muito abaixo da margem de dois degraus usada no critério da hipótese (Seção~\ref{sec:metricas}).
 
 \begin{table}[htb]
 \centering
 \caption{Configurações do TAGE ($N = 7$, $L = \{5, 9, 15, 25, 44, 76, 130\}$, $W = \{9, 9, 10, 10, 11, 11, 12\}$) e razão entre armazenamento efetivo e nominal por orçamento.}
 \label{tab:tage-configs}
 \footnotesize
-\begin{tabular}{r r c c r r}
-\hline
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{r r r c r r}
+\toprule
 Orçamento & Nominal (bits) & $k$ & Expoentes $(e_0, e_1, \dots, e_7)$ & Efetivo (bits) & Efetivo/Nominal \\
-\hline
+\midrule
 1~KB & 8.192 & $-4$ & $(10, 5, 6, 6, 6, 6, 6, 6)$ & 8.032 & 98,05\% \\
 2~KB & 16.384 & $-3$ & $(11, 6, 7, 7, 7, 7, 7, 7)$ & 16.064 & 98,05\% \\
 4~KB & 32.768 & $-2$ & $(12, 7, 8, 8, 8, 8, 8, 8)$ & 32.128 & 98,05\% \\
@@ -214,37 +219,155 @@ Orçamento & Nominal (bits) & $k$ & Expoentes $(e_0, e_1, \dots, e_7)$ & Efetivo
 32~KB & 262.144 & $+1$ & $(15, 10, 11, 11, 11, 11, 11, 11)$ & 257.024 & 98,05\% \\
 64~KB & 524.288 & $+2$ & $(16, 11, 12, 12, 12, 12, 12, 12)$ & 514.048 & 98,05\% \\
 128~KB & 1.048.576 & $+3$ & $(17, 12, 13, 13, 13, 13, 13, 13)$ & 1.028.096 & 98,05\% \\
-\hline
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Acurácia (MPKI) e desempenho (IPC) por orçamento e perfil}
+\label{sec:mpki-ipc}
+
+A Figura~\ref{fig:mpki} apresenta o MPKI médio aritmético do GShare e do TAGE de 1~KB a 128~KB (junto aos pontos de referência do bimodal de 8~KB), e a Figura~\ref{fig:ganho-ipc} traz o ganho relativo de IPC $G_{\mathcal{P}}(B)$ em função do orçamento nominal e do armazenamento efetivo do TAGE (98,05\%). A Tabela~\ref{tab:sintese-mpki-ipc} reúne a redução relativa de MPKI e o ganho de IPC nos oito orçamentos.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig_mpki_compact.pdf}
+\caption{MPKI médio aritmético em função do orçamento nominal (1 a 128~KB) para GShare (esquerda, com referência bimodal de 8~KB) e TAGE (direita), por perfil.}
+\label{fig:mpki}
+\end{figure}
+
+Em todos os perfis e orçamentos, o TAGE reduz o MPKI em pelo menos 17,31\% (mínimo em 1~KB no perfil de grande \textit{footprint}), alcançando 74,21\% em 16~KB nesse mesmo perfil. No conjunto global, o MPKI cai de 10,68 para 3,37 no GShare e de 7,94 para 2,12 no TAGE. Os perfis operam em patamares distintos: em 128~KB, o perfil regular já atinge MPKI de 1,00 no GShare e 0,47 no TAGE; o dependente de dados mantém piso alto nos dois preditores (7,25 contra 5,63); e o de grande \textit{footprint} exibe a maior queda com mais bits (18,63 para 2,70 no GShare; 15,40 para 0,97 no TAGE). Como a razão efetivo/nominal é constante (98,05\%), as curvas pelo tamanho efetivo apenas deslocam levemente os pontos à esquerda, sem alterar ordenações nem cruzamentos de limiar.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig02_ganho_ipc_bstar.pdf}
+\caption{Ganho de IPC $G_{\mathcal{P}}(B)$ do TAGE sobre o GShare pelo orçamento nominal (esquerda) e pelo armazenamento efetivo do TAGE (direita), com limiares $\tau \in \{1\%, 2\%, 5\%\}$.}
+\label{fig:ganho-ipc}
+\end{figure}
+
+\begin{table}[htb]
+\centering
+\caption{Redução relativa de MPKI (\%) e ganho de IPC $G_{\mathcal{P}}(B)$ (\%) do TAGE sobre o GShare de mesmo orçamento nominal, por perfil e global.}
+\label{tab:sintese-mpki-ipc}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Perfil ($n$) & Métrica & 1~KB & 2~KB & 4~KB & 8~KB & 16~KB & 32~KB & 64~KB & 128~KB \\
+\midrule
+Regular (13) & Red. MPKI & 65,96 & 66,77 & 63,73 & 58,57 & 54,91 & 53,52 & 54,20 & 53,16 \\
+ & Ganho IPC & +3,41 & +2,69 & +1,97 & +1,36 & +1,18 & +1,04 & +0,99 & +0,84 \\
+\addlinespace[2pt]
+Dep. de dados (10) & Red. MPKI & 30,61 & 30,24 & 29,11 & 27,37 & 25,07 & 23,70 & 22,77 & 22,40 \\
+ & Ganho IPC & +7,57 & +7,22 & +6,73 & +6,16 & +5,40 & +5,15 & +4,82 & +4,68 \\
+\addlinespace[2pt]
+Grande \textit{footprint} (12) & Red. MPKI & 17,31 & 28,81 & 46,52 & 62,80 & 74,21 & 73,00 & 68,11 & 64,01 \\
+ & Ganho IPC & +6,59 & +9,78 & +14,75 & +16,13 & +14,25 & +10,72 & +7,58 & +5,85 \\
+\addlinespace[2pt]
+Global (35) & Red. MPKI & 25,63 & 32,25 & 40,88 & 46,24 & 47,52 & 44,06 & 39,96 & 37,22 \\
+ & Ganho IPC & +5,67 & +6,37 & +7,58 & +7,61 & +6,72 & +5,45 & +4,31 & +3,63 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Em IPC, os perfis se separam nitidamente: em grande \textit{footprint}, o ganho parte de +6,59\% (1~KB), atinge o pico de +16,13\% (8~KB) e recua para +5,85\% (128~KB) conforme o GShare alivia conflitos de capacidade; em dependente de dados, decresce de +7,57\% (1~KB) para +4,68\% (128~KB); no regular, apesar de cortar 53,16\% a 66,77\% do MPKI, cai de +3,41\% (1~KB) para +0,99\% (64~KB) e +0,84\% (128~KB).
+
+\subsection{Orçamento de equilíbrio e avaliação da hipótese}
+\label{sec:equilibrio}
+
+A Tabela~\ref{tab:bstar} resume $B^*_{\mathcal{P}}$ e $B^{*,\mathrm{prim}}_{\mathcal{P}}$ para IPC ($\tau \in \{1\%, 2\%, 5\%\}$) e redução de MPKI ($\tau_M \in \{5\%, 10\%, 20\%\}$). Contrariando a expectativa de desvantagem artificial do TAGE em 1~KB (Seção~\ref{sec:arquiteturas}), o caso ``$\leq$ 1~KB'' ocorre já no menor orçamento avaliado.
+
+\begin{table}[htb]
+\centering
+\caption{Orçamento de equilíbrio persistente $B^*_{\mathcal{P}}$ (e primeiro alcance $B^{*,\mathrm{prim}}_{\mathcal{P}}$ entre parênteses, quando difere) em IPC e MPKI, em KB.}
+\label{tab:bstar}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l c c c c c c}
+\toprule
+ & \multicolumn{3}{c}{\textbf{IPC} ($B^*_{\mathcal{P}}$ por limiar $\tau$)} & \multicolumn{3}{c}{\textbf{MPKI} ($B^*_{\mathcal{P}}$ por limiar $\tau_M$)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Perfil ($n$) & $\tau = 1\%$ & $\tau = 2\%$ & $\tau = 5\%$ & $\tau_M = 5\%$ & $\tau_M = 10\%$ & $\tau_M = 20\%$ \\
+\midrule
+Regular (13) & $>$128 ($\leq$1) & $>$128 ($\leq$1) & $>$128 & $\leq$1 & $\leq$1 & $\leq$1 \\
+Dep. de dados (10) & $\leq$1 & $\leq$1 & $>$128 ($\leq$1) & $\leq$1 & $\leq$1 & $\leq$1 \\
+Grande \textit{footprint} (12) & $\leq$1 & $\leq$1 & $\leq$1 & $\leq$1 & $\leq$1 & 2 \\
+Global (35) & $\leq$1 & $\leq$1 & $>$128 ($\leq$1) & $\leq$1 & $\leq$1 & $\leq$1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pelo critério congelado em IPC (Seção~\ref{sec:metricas}), com a convenção conservadora ``$\leq$ 1~KB'' $= 1$~KB ($\log_2 = 0$) e ``$>$ 128~KB'' $= 256$~KB ($\log_2 = 8$), o perfil de grande \textit{footprint} mantém $B^* \leq 1$~KB e o regular permanece em $B^* > 128$~KB nos três limiares ($\tau \in \{1\%, 2\%, 5\%\}$). Isso configura distância conservadora de \textbf{8 degraus} de orçamento (fator $256\times$, muito acima da margem de 2 degraus / $4\times$), com ordenação invariante (grande \textit{footprint} $<$ regular) em todos os $\tau$. O perfil dependente de dados iguala grande \textit{footprint} em 1\% e 2\% ($\leq 1$~KB), mas perde a persistência em 5\% ao cair para 4,82\% em 64~KB e 4,68\% em 128~KB ($> 128$~KB).
+
+Os resultados por programa confirmam essa separação, mas mostram dispersão interna. No regular, 10 dos 13 programas têm $B^* > 128$~KB em $\tau = 1\%$ (apenas \textit{600.perlbench}, \textit{623.xalancbmk} e \textit{628.pop2} mantêm $\geq 1\%$). No grande \textit{footprint}, 11 de 12 mantêm $\geq 1\%$ desde 1~KB (\textit{server\_025} desde 2~KB) e 10 de 12 sustentam $\geq 5\%$ até 128~KB (só \textit{server\_035} e \textit{server\_038} caem abaixo de 5\%). O dependente de dados é polarizado: 6 de 10 mantêm $\geq 2\%$ desde 1~KB (até +17,42\% no \textit{644.nab} e +9,59\% no \textit{603.bwaves} em 128~KB), enquanto 4 (\textit{605.mcf}, \textit{620.omnetpp}, \textit{627.cam4} e \textit{server\_018}) ficam abaixo de 0,74\%. Somado à invariância no \textit{leave-one-out} (Seção~\ref{sec:robustez}), o veredito oficial é \textbf{hipótese sustentada}.
+
+\subsection{Verificações de robustez e comparação com GShare ampliado}
+\label{sec:robustez}
+
+\textbf{Exclusão um a um (\textit{leave-one-out}).} Todas as \textbf{35 exclusões individuais sustentam a hipótese}, preservando em 100\% o par ordenado grande \textit{footprint} $<$ regular com 7 a 8 degraus de distância (Figura~\ref{fig:loo}). A maior variação pontual ocorreu ao retirar \textit{server\_038} (3,08 p.p. em grande \textit{footprint}, deslocando seu $B^*$ em $\tau = 5\%$ de $\leq 1$ para 2~KB); retirar \textit{605.mcf}, \textit{620.omnetpp}, \textit{627.cam4} ou \textit{server\_018} deslocou dependente de dados em $\tau = 5\%$ de $>128$ para $\leq 1$~KB, sem alterar o veredito.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig06_leave_one_out.pdf}
+\caption{Análise \textit{leave-one-out} (35 exclusões): envelope mínimo--máximo de $G_{\mathcal{P}}(B)$ por perfil (esquerda) e os 15 programas mais influentes em $|\Delta G(B)|$ (direita).}
+\label{fig:loo}
+\end{figure}
+
+\textbf{SPEC CPU2017 isolado, grade de classificação, $B^{*,\mathrm{prim}}$ e MPKI.} Sem os 15 servidores, grande \textit{footprint} fica só com \textit{602.gcc} ($n < 4$) e sai da análise; entre dependente de dados ($n=9$) e regular ($n=10$), a hipótese segue \textbf{sustentada} (8 degraus nos três $\tau$, pois sem \textit{server\_018} o perfil dependente de dados mantém $\geq 5\%$ em toda a faixa). Na grade alternativa de classificação (150 combinações com $n \geq 4$), \textbf{125 sustentam a hipótese}; as 25 inconclusivas ocorrem exclusivamente com $F_{min}$ no percentil 75, que move servidores de fronteira (\textit{server\_016}, \textit{server\_035}, \textit{server\_038}) para o regular e eleva seu ganho em 128~KB ligeiramente acima de 1\%. Sob $B^{*,\mathrm{prim}}_{\mathcal{P}}$ em IPC, o resultado é \textbf{inconclusivo} (o regular atinge $\geq 2\%$ em 1--2~KB antes de cair abaixo de 1\% em 64~KB). Sob MPKI, a hipótese seria \textbf{rejeitada} ($B^* \leq 2$~KB em todos os perfis, distância máxima de 1 degrau; Tabela~\ref{tab:bstar}), confirmando que o TAGE vence em acurácia desde 1~KB em qualquer perfil e que a diferença está na conversão em IPC.
+
+\textbf{Comparação com GShare ampliado (2$\times$ e 4$\times$).} A Tabela~\ref{tab:gshare-ampliado} mostra que o TAGE de 64 e 128~KB supera o GShare com duas ou quatro vezes mais armazenamento em todos os perfis. Mesmo frente ao GShare de 512~KB, o TAGE de 128~KB mantém +3,89\% de IPC no grande \textit{footprint} e +3,68\% no dependente de dados, enquanto no regular a vantagem cai para +0,83\%.
+
+\begin{table}[htb]
+\centering
+\caption{Ganho de IPC (\%) e redução de MPKI (\%) do TAGE (64 e 128~KB) frente ao GShare com 2$\times$ e 4$\times$ mais armazenamento (128, 256 e 512~KB).}
+\label{tab:gshare-ampliado}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l r r r r r r r r}
+\toprule
+ & \multicolumn{2}{c}{64K vs 128K (2$\times$)} & \multicolumn{2}{c}{64K vs 256K (4$\times$)} & \multicolumn{2}{c}{128K vs 256K (2$\times$)} & \multicolumn{2}{c}{128K vs 512K (4$\times$)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Perfil ($n$) & IPC & MPKI & IPC & MPKI & IPC & MPKI & IPC & MPKI \\
+\midrule
+Regular (13) & +0,84 & 52,77 & +0,77 & 51,59 & +0,77 & 51,99 & +0,83 & 52,47 \\
+Dep. de dados (10) & +4,33 & 20,60 & +3,91 & 18,77 & +4,27 & 20,61 & +3,68 & 18,68 \\
+Grande \textit{footprint} (12) & +5,62 & 61,87 & +4,32 & 56,56 & +4,54 & 58,99 & +3,89 & 55,85 \\
+Global (35) & +3,45 & 35,48 & +2,87 & 32,08 & +3,05 & 33,91 & +2,68 & 31,73 \\
+\bottomrule
 \end{tabular}
 \end{table}
 
 \section{Discussão}
 \label{sec:discussao}
-% TODO pessoa 5: discussão dos resultados experimentais por perfil e veredito da hipótese.
+
+\subsection{Interpretação arquitetural dos resultados}
+\label{sec:interpretacao}
+
+O contraste entre a redução uniforme de MPKI ($\geq 17{,}31\%$ em todos os perfis e orçamentos) e a forte diferenciação no IPC decorre de três mecanismos arquiteturais:
+
+\textbf{Base absoluta de erros no perfil regular.} Em 128~KB, o TAGE corta 53,16\% do MPKI regular, mas sobre uma base já baixa no GShare (1,00 para 0,47 erro/kinst). Remover 0,53 desvio mal previsto a cada mil instruções gera economia marginal de ciclos (+0,84\% de IPC). Em 1~KB, onde o GShare ainda sofre colisões (MPKI = 2,41), a queda absoluta de 1,59 erro/kinst rende +3,41\% de IPC; a partir de 32--64~KB, o GShare praticamente elimina interferências e o ganho do TAGE cai abaixo de 1\%.
+
+\textbf{Interferência e saturação no perfil de grande \textit{footprint}.} Com milhares de desvios estáticos disputando a tabela única do GShare, o \textit{aliasing} eleva seu MPKI a 7,53 em 8~KB, enquanto as tabelas com \textit{tags} e históricos geométricos do TAGE reduzem os erros para 2,80 (economia de 4,73 erros/kinst e pico de +16,13\% de IPC). Acima de 16~KB, o TAGE satura (MPKI de 1,41 para 0,97 em 128~KB) enquanto o GShare alivia conflitos de capacidade (5,46 para 2,70), estreitando o ganho para +5,85\%. Ainda assim, o histórico único do GShare (21 bits em 512~KB) não substitui os históricos múltiplos de até 130 bits do TAGE.
+
+\textbf{Memória, janela fora de ordem e literatura.} No perfil dependente de dados, a janela fora de ordem (ROB de 352 entradas) oculta parte da penalidade de desvios atrás de faltas na LLC e acessos à DRAM em programas limitados por memória (\textit{605.mcf}, +0,74\%; \textit{620.omnetpp}, +0,46\% em 128~KB), enquanto cargas sensíveis a desvios (\textit{644.nab}, \textit{603.bwaves}, \textit{648.exchange2}) convertem a redução de MPKI em +7,78\% a +17,42\% de IPC. No agregado global, o TAGE puro de 64~KB corta 39,96\% do MPKI frente ao GShare (próximo aos 43\% do TAGE-SC-L em \cite{michaud:18}), e escalar o TAGE de 8 para 64~KB rende +2,64\% de IPC global --- quase idêntico aos 2,7\% de \cite{lin:19}, mas ocultando +0,09\% no regular, +2,09\% no dependente de dados e +5,94\% no grande \textit{footprint}. Assim, não há um orçamento de ``virada'' acima do qual o TAGE começa a vencer: ele já vence em 1~KB, e os perfis diferem em quanto e até onde essa vantagem se sustenta em IPC.
 
 \subsection{Limitações}
 \label{sec:limitacoes}
 
-\textbf{Custo além dos bits.} O ChampSim responde ao preditor em um ciclo, mas tabelas maiores podem exigir vários ciclos \cite{jimenez:00}, e a contagem de bits não inclui área, energia e caminho crítico dos comparadores de \textit{tag} e da lógica de seleção do TAGE. Os orçamentos de equilíbrio valem para esse cenário idealizado.
+\textbf{Custo além dos bits e TAGE puro.} O ChampSim modela predição em um ciclo, sem contabilizar latência multi-ciclo \cite{jimenez:00}, área, energia nem comparadores de \textit{tag}. Excluir os registradores de histórico favorece o TAGE (até 130 bits contra 12--21 no GShare), enquanto omitir o corretor estatístico e o preditor de laços (TAGE-SC-L) e fixar sete tabelas em 1--2~KB atua em sentido conservador.
 
-\textbf{Históricos e TAGE puro.} Os registradores de histórico ficam fora do orçamento, o que favorece o TAGE, com histórico de até 130 bits contra 12 a 19 bits do GShare. Em sentido oposto, o TAGE puro, sem corretor estatístico e preditor de laços, é um limite conservador em relação ao TAGE-SC-L.
-
-\textbf{Estrutura fixa do TAGE.} Com sete tabelas fixas, o TAGE de 1~KB tem só 32 a 64 entradas por tabela com \textit{tags}, o que pode colocá-lo em desvantagem artificial nos menores orçamentos.
-
-\textbf{Aquecimento do TAGE de 128~KB.} A variação acima de 1\% exigiria, pelo protocolo, repetir a avaliação com aquecimento maior, o que não foi feito. O MPKI continuou subindo com 200 milhões de instruções, o que indica mudança de fase, mas o teste não separa totalmente os dois efeitos.
-
-\textbf{Traços.} Cada programa tem um único traço, e o SPEC CPU2017 foi medido em 100 milhões de instruções, menos que no DPC-3. Os traços de servidor vêm de AArch64, usam protocolo mais curto e concentram-se no perfil de grande \textit{footprint}, de modo que diferenças nesse perfil podem refletir a origem dos traços.
-
-\textbf{Perfis e amostra.} A métrica $H$ inclui desvios correlacionados ao histórico, além dos dependentes de dados. O número pequeno de programas por perfil impede intervalos de confiança e limita a robustez à exclusão de cada programa e às variações da grade de classificação.
+\textbf{Aquecimento, traços e amostra.} No teste de aquecimento do TAGE de 128~KB, o MPKI continuou subindo até 200M no \textit{mcf} e no \textit{cam4}, sinalizando predominância de mudança de fase, mas sem separar integralmente treino e fase. Cada programa usa um único traço (medição de 100M no SPEC17 contra 250M no DPC-3), e os servidores IPC-1 (AArch64, 20M + 80M) formam 11 dos 12 programas de grande \textit{footprint} --- ameaça mitigada pela manutenção do veredito apenas com SPEC17. Por fim, $H$ mistura dependência de dados e correlação de histórico, e o tamanho reduzido dos perfis substitui intervalos de confiança pelo \textit{leave-one-out} e pela grade de classificação.
 
 \section{Conclusões}
 \label{sec:conclusoes}
-% TODO pessoa 5.
+
+Este estudo comparou GShare e TAGE puro (1 a 128~KB) em 35 programas (20 SPEC CPU2017 e 15 servidores IPC-1) agrupados em perfis regular, dependente de dados e grande \textit{footprint}. A hipótese de que $B^*_{\mathcal{P}}$ varia entre perfis foi \textbf{sustentada}: grande \textit{footprint} mantém ganho persistente de IPC desde $\leq 1$~KB em $\tau \in \{1\%, 2\%, 5\%\}$ (pico de +16,13\% em 8~KB), enquanto o regular não sustenta nem 1\% até 128~KB (+0,84\%) --- distância conservadora de 8 degraus (fator $256\times$), preservada nas 35 exclusões \textit{leave-one-out} e na amostra restrita ao SPEC CPU2017.
+
+Em acurácia, porém, o TAGE reduz o MPKI em ao menos 17,31\% em todos os perfis e orçamentos ($B^* \leq 2$~KB), mostrando que a separação entre perfis decorre da conversão de MPKI em IPC. Com aproveitamento efetivo de 98,05\%, o TAGE de 128~KB ainda supera o GShare de 512~KB em +3,89\% (grande \textit{footprint}) e +3,68\% (dependente de dados). Na prática, sob predição em ciclo único, o perfil pesa mais que o orçamento: o TAGE compensa desde pequenos orçamentos em servidores e cargas dependentes de dados sensíveis a desvios, enquanto em cargas regulares um GShare de 16--32~KB opera a cerca de 1\% do TAGE com hardware mais simples.
 
 \section{Trabalhos Futuros}
 \label{sec:futuros}
-% TODO pessoa 4. Incluir: cenário de latência (CACTI, bolhas de busca, overriding),
-% TAGE-SC-L, mais traços por programa e medição de 250M instruções.
+
+Quatro extensões decorrem diretamente deste trabalho: (i)~\textbf{latência multi-ciclo, área e energia}, integrando modelos como o CACTI ao ChampSim para avaliar bolhas de busca e \textit{overriding} \cite{jimenez:00} quando tabelas maiores excedem um ciclo; (ii)~\textbf{dimensionamento adaptativo do TAGE em 1--4~KB}, reduzindo dinamicamente o número de tabelas com \textit{tags} em orçamentos pequenos em vez de fixar $N = 7$; (iii)~\textbf{componentes do TAGE-SC-L}, isolando o ganho incremental do corretor estatístico e do preditor de laços por perfil; e (iv)~\textbf{traços mais longos e homogêneos}, com múltiplos recortes por programa, medição de 250M de instruções e cargas de servidor e \textit{desktop} compiladas para a mesma ISA, separando efeitos de arquitetura, treino e mudança de fase.
 
 \bibliographystyle{sbc}
 \bibliography{sbc-template}
